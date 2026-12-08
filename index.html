@@ -836,9 +836,16 @@ function validaReceita(r) {
       }
       caixa.value = texto;
       caixa.style.minHeight = "180px";
+      var copiouAntigo = false;
+      try {
+        caixa.focus();
+        caixa.select();
+        caixa.setSelectionRange(0, texto.length);
+        copiouAntigo = !!(document.execCommand && document.execCommand("copy"));
+      } catch (e) { copiouAntigo = false; }
+      if (copiouAntigo) { caixa.parentNode.removeChild(caixa); copiou(); return; }
       aviso.classList.remove("erro");
       aviso.textContent = "Não deu para copiar sozinho. Segure o dedo no texto abaixo, escolha Selecionar tudo e depois Copiar.";
-      try { caixa.focus(); caixa.select(); } catch (e) { /* segue com o texto visivel */ }
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
