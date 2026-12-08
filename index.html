@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roteiro da carta de drinks</title>
+<meta name="claude:search" content="Ferramenta de trabalho para montar uma carta de drinks e sucos. Tem um formulário para lançar receitas com ingredientes e medidas, que gera uma mensagem pronta para copiar e colar no WhatsApp, e uma lista dos drinks já vendidos para marcar manter, ajustar ou tirar e definir o que vai em cada um. Tem três telas (Receitas, Seleção e Roteiro). Inclui as sete etapas do trabalho e modelos de mensagem de compra, produção, perda e equipamento. Feita para usar no celular; as receitas ficam guardadas no próprio aparelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma coluna estreita para celular; formulario de receita no topo, lista de drinks atuais, depois etapas e modelos. */
+:root {
+  --fundo: #f3f6f1;
+  --papel: #ffffff;
+  --tinta: #16241c;
+  --tinta-suave: #51645a;
+  --linha: #d5ddd4;
+  --citrico: #2f6f3a;
+  --citrico-fraco: #e2efe1;
+  --ambar: #8a5a00;
+  --ambar-fraco: #fbf0d6;
+  --alerta: #a3281f;
+  --sobre-citrico: #ffffff;
+  --titulo: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --texto: "Atkinson Hyperlegible", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #101813;
+    --papel: #18231c;
+    --tinta: #e9f0ea;
+    --tinta-suave: #a3b5a9;
+    --linha: #2c3a31;
+    --citrico: #8fd08a;
+    --citrico-fraco: #1e3324;
+    --ambar: #f0c064;
+    --ambar-fraco: #33290f;
+    --alerta: #ff9c92;
+    --sobre-citrico: #0f1a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #101813;
+  --papel: #18231c;
+  --tinta: #e9f0ea;
+  --tinta-suave: #a3b5a9;
+  --linha: #2c3a31;
+  --citrico: #8fd08a;
+  --citrico-fraco: #1e3324;
+  --ambar: #f0c064;
+  --ambar-fraco: #33290f;
+  --alerta: #ff9c92;
+  --sobre-citrico: #0f1a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 17px;
+  line-height: 1.5;
+}
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+h1, h2, h3 { font-family: var(--titulo); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; font-weight: 800; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 76px; }
+.vista { display: flex; flex-direction: column; gap: 36px; }
+.abas {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--fundo);
+  padding: 8px 0;
+  margin: -8px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.abas a {
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--titulo);
+  font-weight: 600;
+  color: var(--tinta-suave);
+  border-radius: 8px;
+  padding: 10px 6px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+.abas a[aria-current="page"] { color: var(--sobre-citrico); background: var(--citrico); }
+.grupo-filtros { display: flex; flex-direction: column; gap: 8px; }
+.contagem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.contagem div { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; }
+.contagem strong { font-family: var(--titulo); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.contagem span { color: var(--tinta-suave); font-size: 0.8rem; }
+.abre { display: flex; flex-direction: column; gap: 12px; }
+.abre p, .suave { color: var(--tinta-suave); }
+.pequeno { font-size: 0.92rem; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.atalhos a {
+  color: var(--citrico);
+  background: var(--citrico-fraco);
+  border-radius: 999px;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.cartao {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rotulo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+/* botoes */
+button { font: inherit; cursor: pointer; }
+.bt {
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border: 1px solid transparent;
+}
+.bt-cheio { color: var(--sobre-citrico); background: var(--citrico); }
+.bt-cheio.ok { background: var(--ambar); }
+.bt-vazado { color: var(--citrico); background: transparent; border-color: var(--citrico); }
+.bt-quieto { color: var(--tinta-suave); background: transparent; border-color: var(--linha); }
+.bt-perigo { color: var(--alerta); background: transparent; border-color: var(--alerta); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.aviso { color: var(--tinta-suave); font-size: 0.92rem; min-height: 1.3em; }
+.aviso.erro { color: var(--alerta); font-weight: 700; }
+
+/* formulario */
+form { display: flex; flex-direction: column; gap: 14px; }
+.campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.campo label, .campo .lab { font-weight: 700; font-size: 0.95rem; }
+.dica { color: var(--tinta-suave); font-size: 0.88rem; }
+input[type="text"], input[type="number"], select, textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+}
+textarea { min-height: 96px; resize: vertical; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.editando {
+  background: var(--ambar-fraco);
+  color: var(--ambar);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+.ings { display: flex; flex-direction: column; gap: 10px; }
+.ing {
+  display: grid;
+  grid-template-columns: 1fr 84px 44px;
+  grid-template-areas: "nome nome nome" "qtd un tira";
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--linha);
+}
+.ing .i-nome { grid-area: nome; }
+.ing .i-qtd { grid-area: qtd; }
+.ing .i-un { grid-area: un; padding-left: 8px; padding-right: 4px; }
+.ing .i-tira { grid-area: tira; padding: 0; min-height: 44px; color: var(--tinta-suave); background: transparent; border: 1px solid var(--linha); border-radius: 8px; font-weight: 700; }
+@media (min-width: 560px) {
+  .ing { grid-template-columns: 1fr 110px 84px 44px; grid-template-areas: "nome qtd un tira"; }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--citrico);
+  background: var(--citrico-fraco);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+.chip[aria-pressed="true"] { color: var(--sobre-citrico); background: var(--citrico); }
+
+/* listas */
+.lista { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.item {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item-topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.item-nome { font-weight: 700; overflow-wrap: anywhere; }
+.item-num { color: var(--tinta-suave); font-size: 0.9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pilula {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--citrico-fraco);
+  color: var(--citrico);
+}
+.pilula.pend { background: var(--ambar-fraco); color: var(--ambar); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.seg button {
+  background: transparent;
+  color: var(--tinta);
+  border: 0;
+  border-right: 1px solid var(--linha);
+  min-height: 42px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--citrico); color: var(--sobre-citrico); }
+.seg button[data-d="tirar"][aria-pressed="true"] { background: var(--tinta-suave); color: var(--papel); }
+.vazio { color: var(--tinta-suave); border: 1px dashed var(--linha); border-radius: 12px; padding: 16px; }
+
+/* etapas */
+.etapas { display: flex; flex-direction: column; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.etapa {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-left: 5px solid var(--citrico);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.etapa.feita { border-left-color: var(--linha); }
+.etapa.feita h3 { text-decoration: line-through; color: var(--tinta-suave); }
+.topo { display: flex; gap: 12px; align-items: flex-start; }
+.num {
+  font-family: var(--titulo);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--citrico);
+  background: var(--citrico-fraco);
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.topo .nome { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.prazo { color: var(--tinta-suave); font-size: 0.92rem; }
+.bloco { display: flex; flex-direction: column; gap: 6px; }
+.enviar { background: var(--ambar-fraco); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.enviar .rotulo { color: var(--ambar); }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; padding-top: 4px; }
+.marca input { width: 22px; height: 22px; accent-color: var(--citrico); flex: none; }
+.modelo-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+pre {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--fundo);
+  border: 1px dashed var(--linha);
+  border-radius: 8px;
+  padding: 12px;
+}
+footer { color: var(--tinta-suave); font-size: 0.92rem; border-top: 1px solid var(--linha); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="abre">
+  <h1>Roteiro da carta de drinks e sucos</h1>
+  <p>Em <strong>Receitas</strong> você lança sucos e drinks. Em <strong>Seleção</strong> você escolhe, entre tudo que a loja já fez, o que fica na carta. Em <strong>Roteiro</strong> estão as etapas e os outros modelos de mensagem.</p>
+</header>
+
+<nav class="abas" aria-label="Telas">
+  <a href="#receitas" data-vista="receitas">Receitas</a>
+  <a href="#selecao" data-vista="selecao">Seleção</a>
+  <a href="#roteiro" data-vista="roteiro">Roteiro</a>
+</nav>
+
+<div class="vista" id="v-receitas">
+<section aria-labelledby="t-lancar" id="lancar">
+  <h2 id="t-lancar">Lançar receita</h2>
+  <form id="ficha" class="cartao" novalidate>
+    <div class="editando" id="f-editando" hidden></div>
+    <input type="hidden" id="f-id">
+    <input type="hidden" id="f-codigo">
+
+    <div class="campo">
+      <label for="f-nome">Nome</label>
+      <input type="text" id="f-nome" autocomplete="off" placeholder="Ex.: Suco verde com gengibre">
+      <span class="dica">Para suco novo, o nome que você sugere. O nome final é combinado antes de divulgar.</span>
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="f-tipo">Tipo</label>
+        <select id="f-tipo">
+          <option value="suco">Suco</option>
+          <option value="caipira">Caipira</option>
+          <option value="drink">Drink</option>
+          <option value="copao">Copão</option>
+          <option value="dose">Dose</option>
+          <option value="combo">Combo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-situacao">Situação</label>
+        <select id="f-situacao">
+          <option value="ja testei">Já testei e funciona</option>
+          <option value="vou testar">Ainda vou testar</option>
+          <option value="ja vendemos">Já vendemos assim</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="f-ml">Tamanho servido (ml)</label>
+        <input type="number" id="f-ml" inputmode="decimal" min="0" placeholder="400">
+      </div>
+      <div class="campo">
+        <label for="f-rende">A receita rende (porções)</label>
+        <input type="number" id="f-rende" inputmode="decimal" min="0" placeholder="1">
+      </div>
+    </div>
+    <span class="dica">Se você faz uma jarra e serve vários copos, escreva os ingredientes da jarra e quantos copos ela rende.</span>
+
+    <div class="campo">
+      <label for="f-copo">Copo ou embalagem</label>
+      <input type="text" id="f-copo" autocomplete="off" placeholder="Ex.: copo 400 ml com tampa e canudo">
+    </div>
+
+    <div class="campo">
+      <span class="lab" id="lab-ings">Ingredientes</span>
+      <span class="dica">Líquido em ml, sólido em gramas, peça inteira em unidades. Inclua gelo, copo, tampa e canudo.</span>
+      <div class="ings" id="f-ings" role="group" aria-labelledby="lab-ings"></div>
+      <div class="chips">
+        <button type="button" class="chip" data-add="">+ Ingrediente</button>
+        <button type="button" class="chip" data-add="Gelo" data-un="g">+ Gelo</button>
+        <button type="button" class="chip" data-add="Copo" data-un="un" data-qtd="1">+ Copo</button>
+        <button type="button" class="chip" data-add="Tampa" data-un="un" data-qtd="1">+ Tampa</button>
+        <button type="button" class="chip" data-add="Canudo" data-un="un" data-qtd="1">+ Canudo</button>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="f-preparo">Modo de preparo</label>
+      <textarea id="f-preparo" placeholder="Passo a passo, na ordem."></textarea>
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="f-tempo">Tempo para fazer (min)</label>
+        <input type="number" id="f-tempo" inputmode="decimal" min="0">
+      </div>
+      <div class="campo">
+        <label for="f-antes">Pode fazer antes?</label>
+        <select id="f-antes">
+          <option value="">Não sei</option>
+          <option value="sim">Sim</option>
+          <option value="nao">Não</option>
+          <option value="so a base">Só a base</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="f-validade">Dura quanto depois de pronto</label>
+        <input type="number" id="f-validade" inputmode="decimal" min="0">
+      </div>
+      <div class="campo">
+        <label for="f-validade-un">Medida</label>
+        <select id="f-validade-un">
+          <option value="horas">Horas</option>
+          <option value="dias">Dias</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="duas">
+      <div class="campo">
+        <label for="f-guardar">Onde guardar</label>
+        <select id="f-guardar">
+          <option value="">Não sei</option>
+          <option value="geladeira">Geladeira</option>
+          <option value="freezer">Freezer</option>
+          <option value="ambiente">Fora da geladeira</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-entrega">Vai para entrega?</label>
+        <select id="f-entrega">
+          <option value="">Não sei</option>
+          <option value="sim">Sim</option>
+          <option value="nao">Não</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="f-entrega-muda">Na entrega, o que muda</label>
+      <input type="text" id="f-entrega-muda" autocomplete="off" placeholder="Ex.: lacre na tampa, gelo separado">
+    </div>
+
+    <div class="campo">
+      <label for="f-duvidas">Dúvidas ou observações</label>
+      <textarea id="f-duvidas"></textarea>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="bt bt-cheio" id="f-salvar">Salvar receita</button>
+      <button type="button" class="bt bt-vazado" id="f-salvar-copiar">Salvar e copiar para o WhatsApp</button>
+      <button type="button" class="bt bt-quieto" id="f-limpar">Limpar formulário</button>
+    </div>
+    <span class="aviso" id="f-aviso" role="status" aria-live="polite"></span>
+  </form>
+</section>
+
+<section aria-labelledby="t-minhas" id="minhas">
+  <h2 id="t-minhas">Minhas receitas</h2>
+  <p class="suave pequeno" id="minhas-resumo"></p>
+  <ul class="lista" id="minhas-lista"></ul>
+  <div class="acoes" id="minhas-acoes" hidden>
+    <button type="button" class="bt bt-vazado" id="copiar-pendentes">Copiar as que faltam enviar</button>
+  </div>
+  <span class="aviso" id="minhas-aviso" role="status" aria-live="polite"></span>
+</section>
+
+</div>
+
+<div class="vista" id="v-selecao" hidden>
+<section aria-labelledby="t-atuais" id="atuais">
+  <h2 id="t-atuais">Seleção da carta</h2>
+  <p class="suave">Tudo que a loja já fez e vendeu no caixa entre outubro de 2025 e setembro de 2026, do mais vendido para o menos vendido. Marque o que fica, o que precisa de ajuste e o que sai. Os nomes estão como aparecem no caixa.</p>
+  <div class="contagem" id="contagem" aria-live="polite"></div>
+  <div class="grupo-filtros">
+    <span class="rotulo">Mostrar</span>
+    <div class="chips" id="filtros-decisao" role="group" aria-label="Filtrar por marcação"></div>
+    <span class="rotulo">Tipo</span>
+    <div class="chips" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+  </div>
+  <p class="suave pequeno" id="atuais-resumo"></p>
+  <ul class="lista" id="atuais-lista"></ul>
+  <div class="acoes">
+    <button type="button" class="bt bt-vazado" id="copiar-decisoes">Copiar minhas marcações</button>
+  </div>
+  <span class="aviso" id="atuais-aviso" role="status" aria-live="polite"></span>
+</section>
+
+<section aria-labelledby="t-novos" id="novos">
+  <h2 id="t-novos">Novos que você lançou</h2>
+  <p class="suave pequeno">Sucos e drinks que ainda não existem no caixa. Eles entram na carta junto com os marcados acima.</p>
+  <ul class="lista" id="novos-lista"></ul>
+</section>
+
+</div>
+
+<div class="vista" id="v-roteiro" hidden>
+<section aria-labelledby="t-como">
+  <h2 id="t-como">Como funciona</h2>
+  <div class="cartao">
+    <ul>
+      <li><strong>Sucos e drinks novos:</strong> na tela Receitas, preencha, salve e copie para o WhatsApp.</li>
+      <li><strong>Drinks que já vendemos:</strong> na tela Seleção, marque manter, ajustar ou tirar. Nos que ficam, toque em Definir receita e escreva o que vai no copo.</li>
+      <li>As receitas ficam guardadas só neste celular. O que vale é o que foi enviado no grupo, então envie no mesmo dia.</li>
+      <li>Não sabe um valor? Deixe em branco e escreva a dúvida. Em branco é melhor que chute.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="t-etapas" id="etapas">
+  <h2 id="t-etapas">As sete etapas</h2>
+  <p class="suave pequeno">Marque cada etapa quando terminar. A marcação fica guardada só neste celular.</p>
+  <ol class="etapas">
+
+    <li class="etapa">
+      <div class="topo"><span class="num">1</span><div class="nome"><h3>Levantar o que já existe</h3><span class="prazo">2 dias</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Fotografar cada equipamento e utensílio, com nome, quantidade e se funciona.</li>
+          <li>Fotografar geladeiras e freezers por dentro e o espaço de preparo.</li>
+          <li>Listar o que falta e para qual drink cada item é necessário.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>Fotos com legenda e o modelo <strong>Equipamento</strong> para cada item que falta.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> tudo que existe está fotografado e a lista do que falta tem urgência marcada.</p>
+      <label class="marca"><input type="checkbox" id="etapa-1"> Etapa feita</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">2</span><div class="nome"><h3>Propor a carta</h3><span class="prazo">2 a 3 dias</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Na tela <a href="#selecao">Seleção</a>, marcar cada item: manter, ajustar ou tirar.</li>
+          <li>Lançar os sucos e os drinks novos na tela <a href="#receitas">Receitas</a>. Pode ser só nome e ingredientes principais no começo.</li>
+          <li>Começar por uma carta curta. O tamanho final é combinado antes dos testes.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>As marcações (botão Copiar minhas marcações) e as receitas novas.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> a lista de itens para teste foi aprovada.</p>
+      <label class="marca"><input type="checkbox" id="etapa-2"> Etapa feita</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">3</span><div class="nome"><h3>Fazer as fichas técnicas</h3><span class="prazo">4 a 5 dias</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Preparar cada item aprovado medindo tudo: líquidos em ml, sólidos em gramas, peças em unidades.</li>
+          <li>Anotar também copo, tampa, canudo e gelo. Eles entram no custo.</li>
+          <li>Cronometrar o preparo.</li>
+          <li>Testar quanto tempo o produto fica bom depois de pronto, e onde guardar.</li>
+          <li>Tirar uma foto do produto pronto.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>A receita completa de cada produto, copiada da tela <strong>Receitas</strong>, com a foto.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> todo item aprovado tem receita com medidas e foto.</p>
+      <label class="marca"><input type="checkbox" id="etapa-3"> Etapa feita</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">4</span><div class="nome"><h3>Registrar as compras</h3><span class="prazo">Durante todo o trabalho</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Fotografar a nota ou o cupom inteiro e legível, na hora da compra.</li>
+          <li>Dizer onde comprou e para quê.</li>
+          <li>Antes de comprar equipamento, mandar preço e loja e aguardar a aprovação.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>O modelo <strong>Compra</strong> com a foto da nota, uma mensagem por compra.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> não existe compra sem foto de nota.</p>
+      <label class="marca"><input type="checkbox" id="etapa-4"> Rotina funcionando</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">5</span><div class="nome"><h3>Organizar a produção</h3><span class="prazo">3 a 4 dias</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Para cada produto, separar o que pode ser feito antes (xarope, base, suco, fruta cortada) do que é montado na hora.</li>
+          <li>Definir um lugar fixo para cada insumo e cada utensílio.</li>
+          <li>Etiquetar tudo que for preparado antes.</li>
+          <li>Descrever a rotina do turno: ao chegar, durante e ao sair, incluindo a limpeza.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>Áudio ou texto com a rotina e fotos da organização.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> outra pessoa conseguiria seguir a rotina só lendo.</p>
+      <label class="marca"><input type="checkbox" id="etapa-5"> Etapa feita</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">6</span><div class="nome"><h3>Semana de teste</h3><span class="prazo">1 semana</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Produzir a carta reduzida no contra-turno.</li>
+          <li>Registrar todo dia o que foi produzido e o que sobrou ou foi descartado.</li>
+          <li>Anotar o que o cliente pediu e não tinha, e o que deu trabalho demais.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>Todo dia: <strong>Produção do dia</strong> e <strong>Perda ou sobra</strong>.</span></div>
+      <p class="suave pequeno"><strong>Pronto quando:</strong> a semana fechou com registro em todos os dias.</p>
+      <label class="marca"><input type="checkbox" id="etapa-6"> Etapa feita</label>
+    </li>
+
+    <li class="etapa">
+      <div class="topo"><span class="num">7</span><div class="nome"><h3>Rotina da temporada</h3><span class="prazo">Até o fim da temporada</span></div></div>
+      <div class="bloco"><span class="rotulo">O que fazer</span>
+        <ul>
+          <li>Manter os registros diários de produção e perda.</li>
+          <li>Manter a foto da nota a cada compra.</li>
+          <li>Toda semana você recebe um resumo com o que aumentar, reduzir ou tirar da carta.</li>
+        </ul>
+      </div>
+      <div class="enviar"><span class="rotulo">O que enviar</span><span>Os mesmos modelos do teste, todos os dias de produção.</span></div>
+      <label class="marca"><input type="checkbox" id="etapa-7"> Rotina funcionando</label>
+    </li>
+
+  </ol>
+</section>
+
+<section aria-labelledby="t-modelos" id="modelos">
+  <h2 id="t-modelos">Outros modelos de mensagem</h2>
+  <p class="suave pequeno">Toque em Copiar, cole no WhatsApp e preencha depois dos dois-pontos.</p>
+
+  <div class="cartao">
+    <div class="modelo-topo"><h3>Compra</h3><button class="bt bt-cheio copiar" type="button" data-alvo="m-compra">Copiar</button></div>
+    <pre id="m-compra">COMPRA
+Data:
+Onde comprou:
+Para quê (insumo, embalagem ou utensílio):
+Total pago:
+Forma de pagamento:
+Validade do que estraga:
+Foto da nota: enviada junto</pre>
+    <span class="aviso" id="a-m-compra" role="status"></span>
+  </div>
+
+  <div class="cartao">
+    <div class="modelo-topo"><h3>Produção do dia</h3><button class="bt bt-cheio copiar" type="button" data-alvo="m-producao">Copiar</button></div>
+    <pre id="m-producao">PRODUÇÃO
+Data:
+Produto:
+Quantidade feita (porções ou litros):
+Hora em que ficou pronto:
+Vence em (dia e hora):
+Onde guardou:</pre>
+    <span class="aviso" id="a-m-producao" role="status"></span>
+  </div>
+
+  <div class="cartao">
+    <div class="modelo-topo"><h3>Perda ou sobra</h3><button class="bt bt-cheio copiar" type="button" data-alvo="m-perda">Copiar</button></div>
+    <pre id="m-perda">PERDA
+Data:
+O quê:
+Quanto:
+Motivo (venceu, quebrou, erro de preparo, teste ou cortesia):</pre>
+    <span class="aviso" id="a-m-perda" role="status"></span>
+  </div>
+
+  <div class="cartao">
+    <div class="modelo-topo"><h3>Equipamento</h3><button class="bt bt-cheio copiar" type="button" data-alvo="m-equip">Copiar</button></div>
+    <pre id="m-equip">EQUIPAMENTO
+Item:
+Quantos temos:
+Estado (funciona ou com defeito):
+Quantos precisa:
+Para quais drinks:
+Urgência (precisa para começar ou pode esperar):
+Preço e loja, se já pesquisou:</pre>
+    <span class="aviso" id="a-m-equip" role="status"></span>
+  </div>
+</section>
+
+<section aria-labelledby="t-medidas" id="medidas">
+  <h2 id="t-medidas">Medidas e validade</h2>
+  <div class="cartao">
+    <h3>Medidas</h3>
+    <ul>
+      <li>Líquido em ml, com dosador. Sólido em gramas, com balança. Peça inteira em unidades.</li>
+      <li>Fruta: pese inteira e pese o que foi usado. Se 1 kg de maracujá rende 400 g de polpa, escreva os dois números nas observações.</li>
+      <li>Evite "um pouco", "a gosto" e "uma colher". Se não der para medir, diga por quê.</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h3>Validade</h3>
+    <ul>
+      <li>Tudo que é preparado antes leva etiqueta: produto, dia, hora, vence em, quem fez.</li>
+      <li>O que foi feito primeiro sai primeiro.</li>
+      <li>Venceu, descarta e registra no modelo Perda.</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h3>Nomes e descrições</h3>
+    <ul>
+      <li>Não escreva promessa de saúde no nome ou na descrição de suco, como "cura" ou "emagrece".</li>
+      <li>O nome final de cada item é combinado antes de divulgar.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>Dúvida em qualquer etapa: mande no grupo antes de seguir.</footer>
+
+</main>
+<script>
+var PRODUTOS = [{"c":"16606","n":"Caipirinha Cachaca 25,00","t":"caipira","p":25.0},{"c":"16511","n":"Dose Jack Daniels Apple 1L - 50 ml","t":"dose","p":21.0},{"c":"16607","n":"Caipirinha Smirnoff 30,00","t":"caipira","p":30.0},{"c":"16513","n":"Dose White House 1L - 50 ml","t":"dose","p":10.99},{"c":"16634","n":"Caipira de Ballena e Morango 500 ml","t":"caipira","p":38.99},{"c":"16510","n":"Dose Jack Daniels Tenesse 1L - 50 ml","t":"dose","p":21.0},{"c":"16639","n":"Caipira de Abacaxi ou Morango 500 ml","t":"caipira","p":30.0},{"c":"16592","n":"Caipiroska Smirnoff Limao","t":"caipira","p":28.0},{"c":"16566","n":"Dose Campari 1L - 50 ml","t":"dose","p":12.99},{"c":"16605","n":"Caipira de Limao, Morango ou Abacaxi","t":"caipira","p":30.0},{"c":"16601","n":"Fernet + Coca 500 ml","t":"drink_outro","p":35.0},{"c":"16600","n":"Copao Jacks + Red Bull","t":"copao","p":45.0},{"c":"16585","n":"Aperol Spritz 500 ml","t":"drink_outro","p":40.0},{"c":"16598","n":"Batida Morango 300 ml","t":"drink_outro","p":25.0},{"c":"16637","n":"Ballenita Morango (com Tequila )","t":"drink_outro","p":38.0},{"c":"16509","n":"Dose Absolut Citron 750 ml - 50 ml","t":"dose","p":16.99},{"c":"16512","n":"Dose Tanqueray 750 ml - 50 ml","t":"dose","p":16.99},{"c":"16563","n":"Dose Jack Daniels Honey 1L - 50 ml","t":"dose","p":21.0},{"c":"16580","n":"Dose Jagermeiter 1L - 50 ml","t":"dose","p":25.0},{"c":"16599","n":"Batida de Morango 500 ml","t":"drink_outro","p":35.0},{"c":"16602","n":"Copao Ciroc + Energetico Red Bull","t":"copao","p":37.99},{"c":"16584","n":"Tropical Gin Tanqueray","t":"drink_outro","p":45.0},{"c":"16640","n":"Aperitivo El Bagual 500 ml","t":"drink_outro","p":35.0},{"c":"16525","n":"Dose Black Label - 50 ml","t":"dose","p":22.0},{"c":"16581","n":"Dose Licor 43","t":"dose","p":25.0},{"c":"16591","n":"Mojito 500 ml","t":"drink_outro","p":30.0},{"c":"16582","n":"Gin Tonica (tanqueray) 0","t":"drink_outro","p":35.0},{"c":"16568","n":"Dose Fernet Branca 750 ml - 50 ml","t":"dose","p":15.0},{"c":"16627","n":"Caipiroska Raiska Limao","t":"caipira","p":25.0},{"c":"16588","n":"Negroni Simples 300 ml","t":"drink_outro","p":30.0},{"c":"16621","n":"Copao Red Label c/ Baly","t":"copao","p":22.99},{"c":"16514","n":"Dose Red Label 1L - 50 ml","t":"dose","p":14.99},{"c":"16587","n":"Jack c/ Coca Lata","t":"drink_outro","p":26.99},{"c":"16670","n":"Copao Chivas 12 Anos + Red Bull","t":"copao","p":45.0},{"c":"16586","n":"Jagger com Coca Simples","t":"drink_outro","p":42.0},{"c":"16590","n":"43 Tonic ou Limoneto","t":"drink_outro","p":42.0},{"c":"16642","n":"Gin Tonica Beefeater/tanqueray 500 ml","t":"drink_outro","p":42.0},{"c":"16643","n":"Tropical Gin Gordons","t":"drink_outro","p":38.0},{"c":"16589","n":"Fernet com Coca Duplo","t":"drink_outro","p":35.0},{"c":"16567","n":"Dose Tanqueray Dark Berry 750 ml - 50 ml","t":"dose","p":15.99},{"c":"16608","n":"Dose Chivas 12 Anos","t":"dose","p":25.0},{"c":"16629","n":"Pina Colada 500 ml","t":"drink_outro","p":28.0},{"c":"16630","n":"Pina Colada 500 ml","t":"drink_outro","p":35.0},{"c":"16622","n":"Copao Red Label + Red Bull","t":"copao","p":32.5},{"c":"16583","n":"Copao Gin (gordons) c/ Baly","t":"copao","p":25.99},{"c":"16620","n":"Copao 550 ml Smirnoff + Energetico","t":"copao","p":19.99},{"c":"16603","n":"Copao Vodka Smirnoff + Energetico","t":"copao","p":25.0},{"c":"16616","n":"Dose Ballena - 50 ml","t":"dose","p":25.0},{"c":"16669","n":"Copao Black Label + Red Bull","t":"copao","p":55.0},{"c":"16674","n":"Dose Jager Orange 50 ml","t":"dose","p":30.0},{"c":"16490","n":"Copao Jack Daniel S Original","t":"copao","p":45.0},{"c":"13091","n":"Combo 1 Red Label + Baly + Gelo","t":"combo","p":195.0},{"c":"15018","n":"Combo White Horse 1L + Baly 2L + Gelo","t":"combo","p":175.0},{"c":"16491","n":"Copao Jack Maca / Canela / Honey","t":"copao","p":50.0},{"c":"16628","n":"Dose Ciroc 25,00","t":"dose","p":25.0},{"c":"16696","n":"Dose Cachaca Velho Barreiro","t":"dose","p":6.0},{"c":"16743","n":"Copao Jack c/ Baly Promocao 0","t":"copao","p":30.0},{"c":"16689","n":"Dose Vodka Smirnoff","t":"dose","p":9.9},{"c":"16767","n":"Quentao 300 ml","t":"drink_outro","p":10.0},{"c":"16713","n":"43 Sprit c/ Gelo de Maracuja","t":"drink_outro","p":45.0},{"c":"16694","n":"Caipira Steinhaeger","t":"caipira","p":33.0},{"c":"16695","n":"Caipira Maracuja","t":"caipira","p":35.0},{"c":"16798","n":"Copao Jack Blackberry+geloapprove+red Bull 250 ml","t":"copao","p":45.0},{"c":"16797","n":"Dose Jack Daniel S Tennesse Berry","t":"dose","p":25.0},{"c":"16707","n":"Copao Jager c/ Red Bull","t":"copao","p":48.0},{"c":"16671","n":"Copao Old Par 12 Anos + Red Bull","t":"copao","p":45.0},{"c":"16686","n":"Campari Tonic 500 ml","t":"drink_outro","p":33.0},{"c":"16638","n":"Caipira de Saque 500 ml","t":"caipira","p":30.0},{"c":"16764","n":"Dose Cachaca Sagatiba Jabuticaba e Jambu","t":"dose","p":10.0}];
+
+// PURO-INICIO  (funcoes sem tela: testadas fora do navegador)
+var ROTULO_TIPO = { suco: "Suco", caipira: "Caipira", drink: "Drink", drink_outro: "Drink", copao: "Copão", dose: "Dose", combo: "Combo" };
+
+function tipoDoProduto(t) { return t === "drink_outro" ? "drink" : t; }
+
+function limpo(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+
+function numero(v) {
+  var s = limpo(v).replace(",", ".");
+  if (s === "" || isNaN(Number(s))) return "";
+  return String(Number(s)).replace(".", ",");
+}
+
+function ingredientesValidos(r) {
+  return (r.ings || []).filter(function (i) { return limpo(i.nome) !== ""; });
+}
+
+function formataFicha(r) {
+  var L = [];
+  L.push("FICHA");
+  if (limpo(r.codigo)) L.push("Código no caixa: " + limpo(r.codigo));
+  L.push("Nome: " + limpo(r.nome));
+  L.push("Tipo: " + (ROTULO_TIPO[r.tipo] || limpo(r.tipo)));
+  L.push("Situação: " + limpo(r.situacao));
+  L.push("Tamanho servido: " + (numero(r.ml) ? numero(r.ml) + " ml" : ""));
+  L.push("Copo ou embalagem: " + limpo(r.copo));
+  L.push("Rende: " + (numero(r.rende) ? numero(r.rende) + (numero(r.rende) === "1" ? " porção" : " porções") : ""));
+  L.push("Ingredientes:");
+  var ings = ingredientesValidos(r);
+  if (!ings.length) L.push("- (nenhum)");
+  ings.forEach(function (i) {
+    L.push("- " + limpo(i.nome) + " | " + numero(i.qtd) + " | " + limpo(i.un));
+  });
+  L.push("Preparo: " + limpo(r.preparo));
+  L.push("Tempo: " + (numero(r.tempo) ? numero(r.tempo) + " min" : ""));
+  L.push("Fazer antes: " + limpo(r.antes));
+  L.push("Validade depois de pronto: " + (numero(r.validade) ? numero(r.validade) + " " + limpo(r.validadeUn) : ""));
+  L.push("Onde guardar: " + limpo(r.guardar));
+  L.push("Entrega: " + limpo(r.entrega) + (limpo(r.entregaMuda) ? " | " + limpo(r.entregaMuda) : ""));
+  L.push("Dúvidas: " + limpo(r.duvidas));
+  return L.join("\n");
+}
+
+function formataDecisoes(produtos, decisoes) {
+  var L = ["CARTA ATUAL"];
+  produtos.forEach(function (p) {
+    if (decisoes[p.c]) L.push(p.c + " | " + p.n + " | " + decisoes[p.c]);
+  });
+  return L.length > 1 ? L.join("\n") : "";
+}
+
+function contaDecisoes(produtos, decisoes) {
+  var c = { manter: 0, ajustar: 0, tirar: 0, sem: 0 };
+  produtos.forEach(function (p) {
+    var d = decisoes[p.c];
+    if (d === "manter" || d === "ajustar" || d === "tirar") c[d] += 1; else c.sem += 1;
+  });
+  return c;
+}
+
+function passaFiltro(p, decisao, filtroTipo, filtroDecisao) {
+  if (filtroTipo !== "todos" && p.t !== filtroTipo) return false;
+  if (filtroDecisao === "todos") return true;
+  if (filtroDecisao === "sem") return !decisao;
+  return decisao === filtroDecisao;
+}
+
+function validaReceita(r) {
+  if (limpo(r.nome) === "") return "Escreva o nome da receita.";
+  if (!ingredientesValidos(r).length) return "Escreva pelo menos um ingrediente.";
+  return "";
+}
+// PURO-FIM
+
+(function () {
+  if (typeof document === "undefined") return;
+
+  var K_ETAPAS = "roteiro-drinks-etapas";
+  var K_RECEITAS = "roteiro-drinks-receitas";
+  var K_DECISOES = "roteiro-drinks-decisoes";
+  var K_RASCUNHO = "roteiro-drinks-rascunho";
+
+  function ler(chave, padrao) {
+    try {
+      var v = JSON.parse(localStorage.getItem(chave));
+      return v == null ? padrao : v;
+    } catch (e) { return padrao; }
+  }
+  function gravar(chave, valor) {
+    try { localStorage.setItem(chave, JSON.stringify(valor)); return true; } catch (e) { return false; }
+  }
+  function el(id) { return document.getElementById(id); }
+  function cria(tag, classe, texto) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+
+  // ---------- copiar
+  function copiar(texto, aviso, botao) {
+    function copiou() {
+      aviso.classList.remove("erro");
+      aviso.textContent = "Copiado. Agora cole no WhatsApp.";
+      if (botao) {
+        var antes = botao.textContent;
+        botao.classList.add("ok");
+        botao.textContent = "Copiado";
+        setTimeout(function () { botao.classList.remove("ok"); botao.textContent = antes; }, 2500);
+      }
+    }
+    function falhou() {
+      var caixa = aviso.nextElementSibling;
+      if (!caixa || !caixa.classList.contains("copia-manual")) {
+        caixa = document.createElement("textarea");
+        caixa.className = "copia-manual";
+        caixa.readOnly = true;
+        caixa.setAttribute("aria-label", "Texto para copiar");
+        aviso.parentNode.insertBefore(caixa, aviso.nextSibling);
+      }
+      caixa.value = texto;
+      caixa.style.minHeight = "180px";
+      aviso.classList.remove("erro");
+      aviso.textContent = "Não deu para copiar sozinho. Segure o dedo no texto abaixo, escolha Selecionar tudo e depois Copiar.";
+      try { caixa.focus(); caixa.select(); } catch (e) { /* segue com o texto visivel */ }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(copiou, falhou);
+      } else { falhou(); }
+    } catch (e) { falhou(); }
+  }
+
+  // ---------- telas
+  var VISTAS = ["receitas", "selecao", "roteiro"];
+  var LEGADO = { lancar: "receitas", minhas: "receitas", atuais: "selecao", novos: "selecao", etapas: "roteiro", modelos: "roteiro", medidas: "roteiro" };
+  var vistaAtual = "";
+  function mostraVista(nome, alvo) {
+    if (VISTAS.indexOf(nome) < 0) nome = "receitas";
+    var mudou = nome !== vistaAtual;
+    vistaAtual = nome;
+    VISTAS.forEach(function (v) { el("v-" + v).hidden = v !== nome; });
+    Array.prototype.forEach.call(document.querySelectorAll(".abas a"), function (a) {
+      if (a.getAttribute("data-vista") === nome) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (alvo && el(alvo)) el(alvo).scrollIntoView();
+    else if (mudou) window.scrollTo(0, 0);
+  }
+  function vaiPara(nome, alvo) {
+    mostraVista(nome, alvo);
+    try { if (location.hash !== "#" + nome) location.hash = nome; } catch (e) { /* sem hash: a tela ja mudou */ }
+  }
+  function daHash() {
+    var h = String(location.hash || "").replace("#", "");
+    if (LEGADO[h]) mostraVista(LEGADO[h], h); else mostraVista(h);
+  }
+  window.addEventListener("hashchange", daHash);
+  Array.prototype.forEach.call(document.querySelectorAll(".abas a"), function (a) {
+    a.addEventListener("click", function () { mostraVista(a.getAttribute("data-vista")); });
+  });
+
+  // ---------- etapas
+  var feito = ler(K_ETAPAS, {});
+  Array.prototype.forEach.call(document.querySelectorAll('.etapa input[type="checkbox"]'), function (cx) {
+    var cartao = cx.closest(".etapa");
+    if (feito[cx.id]) { cx.checked = true; cartao.classList.add("feita"); }
+    cx.addEventListener("change", function () {
+      cartao.classList.toggle("feita", cx.checked);
+      feito[cx.id] = cx.checked;
+      gravar(K_ETAPAS, feito);
+    });
+  });
+
+  // ---------- modelos fixos
+  Array.prototype.forEach.call(document.querySelectorAll("button.copiar"), function (bt) {
+    bt.addEventListener("click", function () {
+      var id = bt.getAttribute("data-alvo");
+      copiar(el(id).textContent, el("a-" + id), bt);
+    });
+  });
+
+  // ---------- formulario
+  var CAMPOS = { nome: "f-nome", tipo: "f-tipo", situacao: "f-situacao", ml: "f-ml", rende: "f-rende", copo: "f-copo",
+    preparo: "f-preparo", tempo: "f-tempo", antes: "f-antes", validade: "f-validade", validadeUn: "f-validade-un",
+    guardar: "f-guardar", entrega: "f-entrega", entregaMuda: "f-entrega-muda", duvidas: "f-duvidas", codigo: "f-codigo", id: "f-id" };
+  var caixaIngs = el("f-ings");
+  var contador = 0;
+
+  function linhaIngrediente(ing) {
+    ing = ing || {};
+    contador += 1;
+    var linha = cria("div", "ing");
+    var nome = cria("input", "i-nome");
+    nome.type = "text"; nome.id = "ing-nome-" + contador; nome.autocomplete = "off";
+    nome.placeholder = "Ingrediente"; nome.setAttribute("aria-label", "Ingrediente");
+    nome.value = ing.nome || "";
+    var qtd = cria("input", "i-qtd");
+    qtd.type = "number"; qtd.id = "ing-qtd-" + contador; qtd.inputMode = "decimal"; qtd.min = "0"; qtd.step = "any";
+    qtd.placeholder = "Quanto"; qtd.setAttribute("aria-label", "Quantidade");
+    qtd.value = ing.qtd == null ? "" : ing.qtd;
+    var un = cria("select", "i-un");
+    un.id = "ing-un-" + contador; un.setAttribute("aria-label", "Unidade");
+    ["ml", "g", "un"].forEach(function (u) {
+      var o = cria("option", null, u); o.value = u; un.appendChild(o);
+    });
+    un.value = ing.un || "ml";
+    var tira = cria("button", "i-tira", "×");
+    tira.type = "button"; tira.setAttribute("aria-label", "Tirar ingrediente");
+    tira.addEventListener("click", function () {
+      linha.parentNode.removeChild(linha);
+      if (!caixaIngs.children.length) caixaIngs.appendChild(linhaIngrediente());
+      guardaRascunho();
+    });
+    linha.appendChild(nome); linha.appendChild(qtd); linha.appendChild(un); linha.appendChild(tira);
+    return linha;
+  }
+
+  function leFormulario() {
+    var r = {};
+    Object.keys(CAMPOS).forEach(function (k) { r[k] = el(CAMPOS[k]).value; });
+    r.ings = Array.prototype.map.call(caixaIngs.children, function (linha) {
+      return { nome: linha.querySelector(".i-nome").value, qtd: linha.querySelector(".i-qtd").value, un: linha.querySelector(".i-un").value };
+    });
+    return r;
+  }
+
+  function preencheFormulario(r) {
+    r = r || {};
+    Object.keys(CAMPOS).forEach(function (k) {
+      var campo = el(CAMPOS[k]);
+      if (campo.tagName === "SELECT") {
+        campo.value = r[k] == null ? campo.options[0].value : r[k];
+        if (campo.selectedIndex < 0) campo.selectedIndex = 0;
+      } else {
+        campo.value = r[k] == null ? "" : r[k];
+      }
+    });
+    caixaIngs.textContent = "";
+    var ings = (r.ings && r.ings.length) ? r.ings : [{}, {}, {}];
+    ings.forEach(function (i) { caixaIngs.appendChild(linhaIngrediente(i)); });
+    mostraEdicao();
+  }
+
+  function mostraEdicao() {
+    var faixa = el("f-editando");
+    var id = el("f-id").value, codigo = el("f-codigo").value;
+    if (id) { faixa.hidden = false; faixa.textContent = "Editando uma receita salva. Ao salvar, ela é atualizada."; }
+    else if (codigo) { faixa.hidden = false; faixa.textContent = "Definindo a receita de um drink que já vendemos (código " + codigo + ")."; }
+    else { faixa.hidden = true; faixa.textContent = ""; }
+  }
+
+  function guardaRascunho() { gravar(K_RASCUNHO, leFormulario()); }
+
+  function avisoForm(texto, erro) {
+    var a = el("f-aviso");
+    a.textContent = texto;
+    a.classList.toggle("erro", !!erro);
+  }
+
+  var receitas = ler(K_RECEITAS, []);
+  if (!Array.isArray(receitas)) receitas = [];
+
+  function salva() {
+    var r = leFormulario();
+    var problema = validaReceita(r);
+    if (problema) { avisoForm(problema, true); return null; }
+    r.ings = ingredientesValidos(r);
+    var existente = null;
+    receitas.forEach(function (x) { if (x.id === r.id) existente = x; });
+    if (existente) {
+      Object.keys(r).forEach(function (k) { existente[k] = r[k]; });
+      existente.enviada = false;
+      r = existente;
+    } else {
+      r.id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      r.enviada = false;
+      receitas.unshift(r);
+    }
+    var gravou = gravar(K_RECEITAS, receitas);
+    gravar(K_RASCUNHO, null);
+    preencheFormulario({});
+    desenhaReceitas();
+    desenhaProdutos();
+    avisoForm(gravou ? "Receita salva em Minhas receitas." : "Este celular não deixou guardar. Copie e envie agora para não perder.", !gravou);
+    return r;
+  }
+
+  el("ficha").addEventListener("submit", function (ev) { ev.preventDefault(); salva(); });
+  el("ficha").addEventListener("input", guardaRascunho);
+  el("ficha").addEventListener("change", guardaRascunho);
+  el("f-salvar-copiar").addEventListener("click", function () {
+    var r = salva();
+    if (r) copiar(formataFicha(r), el("f-aviso"), el("f-salvar-copiar"));
+  });
+  el("f-limpar").addEventListener("click", function () {
+    gravar(K_RASCUNHO, null);
+    preencheFormulario({});
+    avisoForm("Formulário limpo.", false);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip[data-add]"), function (chip) {
+    chip.addEventListener("click", function () {
+      var nome = chip.getAttribute("data-add");
+      var linhas = caixaIngs.children, vazia = null;
+      for (var i = 0; i < linhas.length; i++) {
+        if (!limpo(linhas[i].querySelector(".i-nome").value) && !limpo(linhas[i].querySelector(".i-qtd").value)) { vazia = linhas[i]; break; }
+      }
+      var dados = { nome: nome, un: chip.getAttribute("data-un") || "ml", qtd: chip.getAttribute("data-qtd") || "" };
+      var nova = linhaIngrediente(dados);
+      if (vazia && nome) caixaIngs.replaceChild(nova, vazia); else caixaIngs.appendChild(nova);
+      (nome ? nova.querySelector(".i-qtd") : nova.querySelector(".i-nome")).focus();
+      guardaRascunho();
+    });
+  });
+
+  // ---------- minhas receitas
+  function desenhaReceitas() {
+    var ul = el("minhas-lista");
+    ul.textContent = "";
+    var pendentes = receitas.filter(function (r) { return !r.enviada; }).length;
+    el("minhas-resumo").textContent = receitas.length
+      ? receitas.length + (receitas.length === 1 ? " receita salva" : " receitas salvas") + " neste celular; " + pendentes + " para enviar."
+      : "";
+    el("minhas-acoes").hidden = !receitas.length;
+    if (!receitas.length) {
+      ul.appendChild(cria("li", "vazio", "Nenhuma receita salva ainda. Preencha Lançar receita e toque em Salvar."));
+      return;
+    }
+    receitas.forEach(function (r) {
+      var li = cria("li", "item");
+      var topo = cria("div", "item-topo");
+      topo.appendChild(cria("span", "item-nome", limpo(r.nome)));
+      topo.appendChild(cria("span", "pilula" + (r.enviada ? "" : " pend"), r.enviada ? "Enviada" : "Falta enviar"));
+      li.appendChild(topo);
+      var n = ingredientesValidos(r).length;
+      li.appendChild(cria("span", "item-num", (ROTULO_TIPO[r.tipo] || r.tipo) + " · " + n + (n === 1 ? " ingrediente" : " ingredientes") + (limpo(r.codigo) ? " · código " + limpo(r.codigo) : "")));
+      var acoes = cria("div", "acoes");
+      var aviso = cria("span", "aviso");
+      aviso.setAttribute("role", "status");
+      var bCopiar = cria("button", "bt bt-cheio", "Copiar para o WhatsApp");
+      bCopiar.type = "button";
+      bCopiar.addEventListener("click", function () { copiar(formataFicha(r), aviso, bCopiar); });
+      var bEnviada = cria("button", "bt bt-vazado", r.enviada ? "Marcar como não enviada" : "Já enviei");
+      bEnviada.type = "button";
+      bEnviada.addEventListener("click", function () { r.enviada = !r.enviada; gravar(K_RECEITAS, receitas); desenhaReceitas(); });
+      var bEditar = cria("button", "bt bt-quieto", "Editar");
+      bEditar.type = "button";
+      bEditar.addEventListener("click", function () {
+        preencheFormulario(r);
+        guardaRascunho();
+        avisoForm("", false);
+        vaiPara("receitas", "lancar");
+        el("f-nome").focus();
+      });
+      var bApagar = cria("button", "bt bt-quieto", "Apagar");
+      bApagar.type = "button";
+      bApagar.addEventListener("click", function () {
+        if (bApagar.getAttribute("data-certeza") !== "1") {
+          bApagar.setAttribute("data-certeza", "1");
+          bApagar.className = "bt bt-perigo";
+          bApagar.textContent = "Apagar mesmo";
+          aviso.textContent = "Toque de novo para apagar esta receita deste celular.";
+          return;
+        }
+        receitas = receitas.filter(function (x) { return x !== r; });
+        gravar(K_RECEITAS, receitas);
+        desenhaReceitas();
+        desenhaProdutos();
+      });
+      acoes.appendChild(bCopiar); acoes.appendChild(bEnviada); acoes.appendChild(bEditar); acoes.appendChild(bApagar);
+      li.appendChild(acoes);
+      li.appendChild(aviso);
+      ul.appendChild(li);
+    });
+  }
+
+  el("copiar-pendentes").addEventListener("click", function () {
+    var pend = receitas.filter(function (r) { return !r.enviada; });
+    var aviso = el("minhas-aviso");
+    if (!pend.length) { aviso.textContent = "Não há receita para enviar."; return; }
+    copiar(pend.map(formataFicha).join("\n\n"), aviso, el("copiar-pendentes"));
+  });
+
+  // ---------- drinks que ja vendemos
+  var decisoes = ler(K_DECISOES, {});
+  if (!decisoes || typeof decisoes !== "object") decisoes = {};
+  var filtro = "todos";
+  var filtroDecisao = "todos";
+  var FILTROS_DECISAO = [["todos", "Todos"], ["sem", "Sem marcar"], ["manter", "Manter"], ["ajustar", "Ajustar"], ["tirar", "Tirar"]];
+  var FILTROS = [["todos", "Todos"], ["caipira", "Caipiras"], ["drink_outro", "Drinks"], ["copao", "Copão"], ["dose", "Doses"], ["combo", "Combos"]];
+
+  function desenhaFiltros() {
+    var caixa = el("filtros");
+    caixa.textContent = "";
+    FILTROS.forEach(function (f) {
+      var qtd = f[0] === "todos" ? PRODUTOS.length : PRODUTOS.filter(function (p) { return p.t === f[0]; }).length;
+      if (!qtd) return;
+      var b = cria("button", "chip", f[1] + " (" + qtd + ")");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(filtro === f[0]));
+      b.addEventListener("click", function () { filtro = f[0]; desenhaFiltros(); desenhaProdutos(); });
+      caixa.appendChild(b);
+    });
+  }
+
+  function temReceita(codigo) {
+    return receitas.some(function (r) { return limpo(r.codigo) === String(codigo); });
+  }
+
+  function desenhaContagem() {
+    var c = contaDecisoes(PRODUTOS, decisoes);
+    var caixa = el("contagem");
+    caixa.textContent = "";
+    [["manter", "manter"], ["ajustar", "ajustar"], ["tirar", "tirar"], ["sem", "sem marcar"]].forEach(function (x) {
+      var d = cria("div");
+      d.appendChild(cria("strong", null, String(c[x[0]])));
+      d.appendChild(cria("span", null, x[1]));
+      caixa.appendChild(d);
+    });
+    var chips = el("filtros-decisao");
+    chips.textContent = "";
+    FILTROS_DECISAO.forEach(function (f) {
+      var qtd = f[0] === "todos" ? PRODUTOS.length : c[f[0]];
+      var b = cria("button", "chip", f[1] + " (" + qtd + ")");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(filtroDecisao === f[0]));
+      b.addEventListener("click", function () { filtroDecisao = f[0]; desenhaProdutos(); });
+      chips.appendChild(b);
+    });
+  }
+
+  function desenhaNovos() {
+    var ul = el("novos-lista");
+    ul.textContent = "";
+    var novos = receitas.filter(function (r) { return !limpo(r.codigo); });
+    if (!novos.length) {
+      ul.appendChild(cria("li", "vazio", "Nenhum item novo lançado ainda. Use a tela Receitas."));
+      return;
+    }
+    novos.forEach(function (r) {
+      var li = cria("li", "item");
+      var topo = cria("div", "item-topo");
+      topo.appendChild(cria("span", "item-nome", limpo(r.nome)));
+      topo.appendChild(cria("span", "pilula" + (r.enviada ? "" : " pend"), r.enviada ? "Enviada" : "Falta enviar"));
+      li.appendChild(topo);
+      var n = ingredientesValidos(r).length;
+      li.appendChild(cria("span", "item-num", (ROTULO_TIPO[r.tipo] || r.tipo) + " · " + n + (n === 1 ? " ingrediente" : " ingredientes")));
+      var b = cria("button", "bt bt-vazado", "Abrir receita");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        preencheFormulario(r);
+        guardaRascunho();
+        avisoForm("", false);
+        vaiPara("receitas", "lancar");
+        el("f-nome").focus();
+      });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function desenhaProdutos() {
+    var ul = el("atuais-lista");
+    ul.textContent = "";
+    desenhaContagem();
+    desenhaNovos();
+    var comReceita = PRODUTOS.filter(function (p) { return temReceita(p.c); }).length;
+    var visiveis = PRODUTOS.filter(function (p) { return passaFiltro(p, decisoes[p.c], filtro, filtroDecisao); });
+    el("atuais-resumo").textContent = "Mostrando " + visiveis.length + " de " + PRODUTOS.length + ". " + comReceita + " com receita definida.";
+    if (!visiveis.length) ul.appendChild(cria("li", "vazio", "Nenhum item neste filtro."));
+    visiveis.forEach(function (p) {
+      var li = cria("li", "item");
+      var topo = cria("div", "item-topo");
+      topo.appendChild(cria("span", "item-nome", p.n));
+      topo.appendChild(cria("span", "item-num", "R$ " + p.p.toFixed(2).replace(".", ",")));
+      li.appendChild(topo);
+      var linha = cria("div", "acoes");
+      linha.appendChild(cria("span", "pilula", ROTULO_TIPO[p.t] || p.t));
+      if (p.a != null) linha.appendChild(cria("span", "item-num", p.a + " vendidos no ano · " + p.u + " em dez–fev"));
+      if (temReceita(p.c)) linha.appendChild(cria("span", "pilula", "Receita definida"));
+      li.appendChild(linha);
+      var seg = cria("div", "seg");
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-label", "O que fazer com " + p.n);
+      [["manter", "Manter"], ["ajustar", "Ajustar"], ["tirar", "Tirar"]].forEach(function (d) {
+        var b = cria("button", null, d[1]);
+        b.type = "button";
+        b.setAttribute("data-d", d[0]);
+        b.setAttribute("aria-pressed", String(decisoes[p.c] === d[0]));
+        b.addEventListener("click", function () {
+          if (decisoes[p.c] === d[0]) delete decisoes[p.c]; else decisoes[p.c] = d[0];
+          gravar(K_DECISOES, decisoes);
+          desenhaProdutos();
+        });
+        seg.appendChild(b);
+      });
+      li.appendChild(seg);
+      if (decisoes[p.c] !== "tirar") {
+        var bDef = cria("button", "bt bt-vazado", temReceita(p.c) ? "Ver ou mudar a receita" : "Definir receita");
+        bDef.type = "button";
+        bDef.addEventListener("click", function () {
+          var achada = null;
+          receitas.forEach(function (r) { if (limpo(r.codigo) === String(p.c)) achada = r; });
+          preencheFormulario(achada || { nome: p.n, tipo: tipoDoProduto(p.t), situacao: "ja vendemos", codigo: p.c });
+          guardaRascunho();
+          avisoForm("", false);
+          vaiPara("receitas", "lancar");
+          el("f-ml").focus();
+        });
+        li.appendChild(bDef);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  el("copiar-decisoes").addEventListener("click", function () {
+    var texto = formataDecisoes(PRODUTOS, decisoes);
+    var aviso = el("atuais-aviso");
+    if (!texto) { aviso.textContent = "Marque pelo menos um item antes de copiar."; return; }
+    copiar(texto, aviso, el("copiar-decisoes"));
+  });
+
+  // ---------- inicio
+  preencheFormulario(ler(K_RASCUNHO, null) || {});
+  desenhaReceitas();
+  desenhaFiltros();
+  desenhaProdutos();
+  daHash();
+})();
+
+if (typeof module !== "undefined") {
+  module.exports = { contaDecisoes: contaDecisoes, passaFiltro: passaFiltro, formataFicha: formataFicha, formataDecisoes: formataDecisoes, validaReceita: validaReceita, numero: numero, PRODUTOS: PRODUTOS };
+}
+</script>
+</body>
+</html>
