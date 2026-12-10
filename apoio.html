@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Apoio da carta de drinks e sucos</title>
+<style>
+:root {
+  --fundo: #f3f6f1; --papel: #ffffff; --tinta: #16241c; --tinta-suave: #51645a; --linha: #d5ddd4;
+  --citrico: #2f6f3a; --citrico-fraco: #e2efe1; --ambar: #8a5a00; --ambar-fraco: #fbf0d6; --alerta: #a3281f;
+  --sobre-citrico: #ffffff;
+  --titulo: "Trebuchet MS", "Segoe UI", Roboto, Arial, sans-serif;
+  --texto: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #101813; --papel: #18231c; --tinta: #e9f0ea; --tinta-suave: #a3b5a9; --linha: #2c3a31;
+    --citrico: #8fd08a; --citrico-fraco: #1e3324; --ambar: #f0c064; --ambar-fraco: #33290f; --alerta: #ff9c92;
+    --sobre-citrico: #0f1a12; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--texto); font-size: 17px; line-height: 1.45; overflow-x: hidden; }
+main { max-width: 680px; margin: 0 auto; padding: 16px 12px 80px; display: flex; flex-direction: column; gap: 14px; }
+h1, h2, h3 { font-family: var(--titulo); margin: 0; line-height: 1.15; }
+h1 { font-size: 1.5rem; font-weight: 800; }
+h2 { font-size: 1.2rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.suave { color: var(--tinta-suave); }
+.pequeno { font-size: 0.9rem; }
+.como { background: var(--ambar-fraco); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+.como ol { margin: 0; padding-left: 1.2em; }
+.abas { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--fundo); padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.abas button { font-family: var(--titulo); font-weight: 700; font-size: 0.95rem; color: var(--tinta-suave); background: transparent; border: 1px solid var(--linha); border-radius: 8px; min-height: 48px; padding: 6px 4px; }
+.abas button[aria-selected="true"] { color: var(--sobre-citrico); background: var(--citrico); border-color: var(--citrico); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+.bt { font-weight: 700; border-radius: 8px; padding: 10px 14px; min-height: 48px; border: 1px solid transparent; }
+.bt-cheio { color: var(--sobre-citrico); background: var(--citrico); }
+.bt-vazado { color: var(--citrico); background: transparent; border-color: var(--citrico); }
+.bt-quieto { color: var(--tinta-suave); background: transparent; border-color: var(--linha); }
+.bt-perigo { color: var(--alerta); background: transparent; border-color: var(--alerta); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.acoes .bt { flex: 1 1 140px; }
+.cartao { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.campo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.campo > label, .campo > .lab { font-weight: 700; font-size: 0.92rem; }
+.dica { color: var(--tinta-suave); font-size: 0.85rem; }
+input[type="text"], input[type="date"], select, textarea { font: inherit; font-size: 16px; color: var(--tinta); background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 10px; min-height: 48px; width: 100%; min-width: 0; }
+textarea { min-height: 84px; resize: vertical; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.emb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lista { display: flex; flex-direction: column; gap: 8px; }
+details.item { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; }
+details.item > summary { list-style: none; min-height: 52px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item[open] > summary { border-bottom: 1px solid var(--linha); }
+.corpo { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.s-nome { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.s-sub { display: block; font-weight: 400; font-size: 0.82rem; color: var(--tinta-suave); }
+.pilula { flex: none; font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 3px 9px; background: var(--linha); color: var(--tinta-suave); }
+.pilula.ok { background: var(--citrico-fraco); color: var(--citrico); }
+.pilula.falta { background: var(--ambar-fraco); color: var(--ambar); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.seg5 { grid-template-columns: repeat(5, 1fr); }
+.seg button { background: transparent; color: var(--tinta); border: 0; border-right: 1px solid var(--linha); min-height: 48px; font-weight: 700; font-size: 0.85rem; padding: 4px 2px; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--citrico); color: var(--sobre-citrico); }
+.seg button[data-v="falta"][aria-pressed="true"] { background: var(--ambar); color: #fff; }
+.seg button[data-v="nao"][aria-pressed="true"] { background: var(--tinta-suave); color: var(--papel); }
+.contador { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.contador div { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px; text-align: center; }
+.contador strong { display: block; font-size: 1.3rem; font-family: var(--titulo); }
+.contador span { font-size: 0.82rem; color: var(--tinta-suave); }
+.ing { border-bottom: 1px dashed var(--linha); padding-bottom: 10px; display: grid; grid-template-columns: 1fr 1fr 48px; gap: 6px; grid-template-areas: "nome nome nome" "qtd un tira" "bruto bruto bruto"; }
+.ing .i-nome { grid-area: nome; } .ing .i-qtd { grid-area: qtd; } .ing .i-un { grid-area: un; } .ing .i-bruto { grid-area: bruto; }
+.ing .i-tira { grid-area: tira; padding: 0; min-height: 48px; color: var(--tinta-suave); background: transparent; border: 1px solid var(--linha); border-radius: 8px; font-weight: 700; font-size: 1.2rem; }
+.rotulo { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-suave); }
+.vazio { color: var(--tinta-suave); border: 1px dashed var(--linha); border-radius: 12px; padding: 14px; }
+.toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--citrico); color: var(--sobre-citrico); font-weight: 700; border-radius: 999px; padding: 12px 22px; z-index: 20; max-width: 92vw; text-align: center; }
+.toast.erro { background: var(--alerta); color: #fff; }
+.manual { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.manual .cartao { width: 100%; max-width: 640px; max-height: 90vh; }
+.manual textarea { min-height: 220px; }
+.salvo { font-size: 0.8rem; color: var(--tinta-suave); text-align: right; min-height: 1.2em; }
+.topo-lista { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Apoio da carta de drinks e sucos</h1>
+    <p><a href="./" style="display:block;padding:12px 14px;border:1px solid var(--citrico);border-radius:10px;color:var(--citrico);font-weight:700;text-decoration:none;text-align:center">Voltar para o roteiro da carta</a></p>
+  </header>
+  <div class="como">
+    <ol>
+      <li>Preencha as três abas. Tudo fica salvo neste celular, sozinho, a cada toque.</li>
+      <li>Quando terminar um bloco, toque em Copiar e cole a mensagem no WhatsApp.</li>
+      <li>Não sabe um valor? Deixe em branco e escreva a dúvida na observação.</li>
+    </ol>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Abas">
+    <button type="button" role="tab" data-aba="cot">Cotação</button>
+    <button type="button" role="tab" data-aba="eq">Equipamentos</button>
+    <button type="button" role="tab" data-aba="teste">Teste de receita</button>
+  </nav>
+  <div class="salvo" id="salvo" role="status" aria-live="polite"></div>
+  <section id="v-cot"></section>
+  <section id="v-eq" hidden></section>
+  <section id="v-teste" hidden></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+var HORTI = [{"n": "Abacaxi", "v": ""}, {"n": "Alecrim", "v": ""}, {"n": "Beterraba", "v": ""}, {"n": "Cenoura", "v": ""}, {"n": "Couve", "v": ""}, {"n": "Gengibre", "v": ""}, {"n": "Hortelã", "v": ""}, {"n": "Laranja", "v": ""}, {"n": "Laranja bahia", "v": ""}, {"n": "Limão", "v": "15 kg"}, {"n": "Limão-taiti", "v": ""}, {"n": "Manga", "v": ""}, {"n": "Maracujá", "v": ""}, {"n": "Melancia", "v": ""}, {"n": "Morango", "v": "7 kg"}];
+var SUCOS = [{"id": "S01", "nome": "Suco amarelo (S01)", "ings": [{"n": "Manga", "q": "150", "u": "g"}, {"n": "Maracujá", "q": "40", "u": "g"}, {"n": "Laranja", "q": "100", "u": "g"}, {"n": "Gelo", "q": "6", "u": "unidade"}, {"n": "Água", "q": "", "u": "ml"}]}, {"id": "S02", "nome": "Suco laranja (S02)", "ings": [{"n": "Laranja", "q": "150", "u": "g"}, {"n": "Cenoura", "q": "60", "u": "g"}, {"n": "Abacaxi", "q": "100", "u": "g"}, {"n": "Gelo", "q": "6", "u": "unidade"}, {"n": "Água", "q": "", "u": "ml"}]}, {"id": "S03", "nome": "Suco vermelho (S03)", "ings": [{"n": "Morango", "q": "100", "u": "g"}, {"n": "Melancia", "q": "200", "u": "g"}, {"n": "Manga", "q": "100", "u": "g"}, {"n": "Gelo", "q": "6", "u": "unidade"}, {"n": "Laranja", "q": "", "u": "ml"}]}, {"id": "S04", "nome": "Suco roxo (S04)", "ings": [{"n": "Morango", "q": "100", "u": "g"}, {"n": "Beterraba", "q": "50", "u": "g"}, {"n": "Laranja", "q": "100", "u": "ml"}, {"n": "Gelo", "q": "6", "u": "unidade"}, {"n": "Água", "q": "", "u": "ml"}]}, {"id": "S05", "nome": "Suco verde (S05)", "ings": [{"n": "Laranja", "q": "150", "u": "ml"}, {"n": "Couve", "q": "20", "u": "g"}, {"n": "Limão", "q": "20", "u": "ml"}, {"n": "Gelo", "q": "6", "u": "unidade"}, {"n": "Água", "q": "", "u": "ml"}]}, {"id": "S06", "nome": "Suco laranja (S06)", "ings": [{"n": "Laranja", "q": "150", "u": "ml"}, {"n": "Cenoura", "q": "70", "u": "g"}, {"n": "Gengibre", "q": "3", "u": "ml"}, {"n": "Água", "q": "", "u": "ml"}]}, {"id": "S07", "nome": "Suco vermelho (S07)", "ings": [{"n": "Melancia", "q": "100", "u": "g"}, {"n": "Água", "q": "100", "u": "ml"}, {"n": "Limão", "q": "", "u": "ml"}, {"n": "Gelo", "q": "6", "u": "unidade"}]}];
+var EQUIP = {"bar": ["Coqueteleira", "Dosador", "Colher bailarina", "Coador (strainer)", "Macerador", "Peneira fina", "Tábua, faca e descascador", "Pinça", "Pegador de gelo", "Balde de gelo", "Tapete de silicone", "Gavetinhas"], "suco": ["Espremedor", "Liquidificador", "Tábua grande", "Peneira", "Jarra", "Potes pequenos e médios para porcionar as frutas", "Balança", "Faca de chef", "Descascador", "Faca de serra comum", "Caixa organizadora 30 litros", "Caixa organizadora 60 litros com rodas", "Perfex (pano multiuso)", "Pano de chão", "Rodo", "Vassoura", "Pá"], "cit": ["Concha", "Formas para gelo saborizado", "Geladeira", "Freezer", "Garrafa de 500 ml", "Copo baixo (rocks)", "Guarnições frescas (fatia de laranja, hortelã, alecrim, limão)", "Copo (tamanho não informado)", "Copo 300 ml", "Copo 400 ml", "Copo 500 ml", "Copo 550 ml", "Canudo"]};
+(function () {
+  "use strict";
+
+  // ---------- utilidades
+  var K_COT = "apoio_cotacao", K_EQ = "apoio_equip", K_TESTES = "apoio_testes", K_ABA = "apoio_aba";
+  function ler(k, padrao) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; } }
+  var gravouOk = true;
+  function gravar(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); gravouOk = true; }
+    catch (e) { gravouOk = false; }
+    var s = document.getElementById("salvo");
+    s.textContent = gravouOk ? "Salvo neste celular" : "Este celular não deixou guardar. Copie e envie agora para não perder.";
+  }
+  function el(id) { return document.getElementById(id); }
+  function h(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function limpo(v) { return String(v == null ? "" : v).replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
+  function numero(v) {
+    var s = String(v == null ? "" : v).trim().replace(",", ".");
+    if (s === "" || isNaN(Number(s))) return "";
+    return String(Number(s)).replace(".", ",");
+  }
+  function hoje() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+  function dataBr(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || ""); }
+  function ordena(a, b) { return a.localeCompare(b, "pt-BR", { sensitivity: "base" }); }
+
+  // ---------- copiar
+  var toastTimer = null;
+  function toast(msg, erro) {
+    var t = el("toast");
+    t.textContent = msg; t.classList.toggle("erro", !!erro); t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+  function caixaManual(texto) {
+    var fundo = h("div", "manual");
+    var c = h("div", "cartao");
+    c.appendChild(h("p", null, "Não deu para copiar sozinho. Segure o dedo no texto, escolha Selecionar tudo, Copiar, e cole no WhatsApp."));
+    var ta = h("textarea"); ta.readOnly = true; ta.value = texto; ta.setAttribute("aria-label", "Texto para copiar");
+    var fechar = h("button", "bt bt-cheio", "Fechar"); fechar.type = "button";
+    fechar.addEventListener("click", function () { document.body.removeChild(fundo); });
+    c.appendChild(ta); c.appendChild(fechar); fundo.appendChild(c); document.body.appendChild(fundo);
+    ta.focus(); ta.select();
+  }
+  function copiar(texto) {
+    if (!texto) { toast("Nada para copiar ainda.", true); return; }
+    function ok() { toast("Copiado. Agora cole no WhatsApp."); }
+    function antigo() {
+      var ta = document.createElement("textarea");
+      ta.value = texto; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      var feito = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, texto.length); feito = !!document.execCommand("copy"); } catch (e) { feito = false; }
+      document.body.removeChild(ta);
+      if (feito) ok(); else caixaManual(texto);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, antigo);
+      else antigo();
+    } catch (e) { antigo(); }
+  }
+
+  // ---------- componentes de formulario
+  function campo(rotulo, controle, dica) {
+    var c = h("div", "campo");
+    var id = uid("f");
+    controle.id = id;
+    var l = h("label", null, rotulo); l.setAttribute("for", id);
+    c.appendChild(l); c.appendChild(controle);
+    if (dica) c.appendChild(h("span", "dica", dica));
+    return c;
+  }
+  function entrada(valor, aoMudar, opc) {
+    opc = opc || {};
+    var i = document.createElement("input");
+    i.type = "text"; i.autocomplete = "off"; i.value = valor == null ? "" : valor;
+    if (opc.decimal) i.inputMode = "decimal";
+    if (opc.ph) i.placeholder = opc.ph;
+    i.addEventListener("input", function () { aoMudar(i.value); });
+    return i;
+  }
+  function area(valor, aoMudar, ph) {
+    var t = document.createElement("textarea");
+    t.value = valor == null ? "" : valor; if (ph) t.placeholder = ph;
+    t.addEventListener("input", function () { aoMudar(t.value); });
+    return t;
+  }
+  function seletor(opcoes, valor, aoMudar) {
+    var s = document.createElement("select");
+    opcoes.forEach(function (o) {
+      var op = document.createElement("option");
+      var v = typeof o === "string" ? o : o[0], t = typeof o === "string" ? (o || "—") : o[1];
+      op.value = v; op.textContent = t === "" ? "—" : t; s.appendChild(op);
+    });
+    s.value = valor == null ? "" : valor;
+    if (s.selectedIndex < 0) s.selectedIndex = 0;
+    s.addEventListener("change", function () { aoMudar(s.value); });
+    return s;
+  }
+  function botao(txt, cls, fn) {
+    var b = h("button", "bt " + cls, txt); b.type = "button"; b.addEventListener("click", fn); return b;
+  }
+
+  // ---------- abas
+  var ABAS = ["cot", "eq", "teste"];
+  var abaAtual = ler(K_ABA, "cot");
+  function mostraAba(n) {
+    if (ABAS.indexOf(n) < 0) n = "cot";
+    abaAtual = n;
+    ABAS.forEach(function (a) { el("v-" + a).hidden = a !== n; });
+    Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-aba") === n ? "true" : "false");
+    });
+    try { localStorage.setItem(K_ABA, JSON.stringify(n)); } catch (e) { /* sem gravar a aba */ }
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b) {
+    b.addEventListener("click", function () { mostraAba(b.getAttribute("data-aba")); });
+  });
+
+  // =====================================================================
+  // ABA 1 - COTACAO
+  // =====================================================================
+  var cot = ler(K_COT, { forn: [], extras: [], sel: "" });
+  if (!cot || typeof cot !== "object") cot = { forn: [], extras: [], sel: "" };
+  if (!Array.isArray(cot.forn)) cot.forn = [];
+  if (!Array.isArray(cot.extras)) cot.extras = [];
+  function salvaCot() { gravar(K_COT, cot); }
+
+  function todosItens() {
+    var base = HORTI.map(function (x, i) { return { id: "h" + i, n: x.n, v: x.v, custom: false }; });
+    var ex = cot.extras.map(function (x) { return { id: x.id, n: x.n, v: "", custom: true }; });
+    return base.concat(ex).sort(function (a, b) { return ordena(a.n, b.n); });
+  }
+  function fornAtual() {
+    var f = null;
+    cot.forn.forEach(function (x) { if (x.id === cot.sel) f = x; });
+    if (!f && cot.forn.length) { f = cot.forn[0]; cot.sel = f.id; }
+    return f;
+  }
+  var UN_VENDA = ["", "kg", "caixa", "dúzia", "unidade", "maço", "bandeja", "saco"];
+  var UN_EMB = ["", "kg", "g", "unidade", "dúzia", "maço", "L"];
+  var MODOS = [["", ""], ["entrega", "Entrega"], ["retirada", "Retirada"], ["os dois", "Entrega e retirada"]];
+  var addAberto = false;
+
+  function resumoPreco(p) {
+    if (!p) return { t: "a preencher", c: "" };
+    if (limpo(p.preco)) return { t: "R$ " + numero(p.preco) + (p.un ? "/" + p.un : ""), c: "ok" };
+    if (limpo(p.obs)) return { t: "com observação", c: "falta" };
+    return { t: "a preencher", c: "" };
+  }
+
+  function rCot() {
+    var raiz = el("v-cot");
+    raiz.textContent = "";
+    raiz.style.display = "flex"; raiz.style.flexDirection = "column"; raiz.style.gap = "12px";
+    raiz.appendChild(h("h2", null, "Cotação de hortifruti"));
+    var f = fornAtual();
+
+    var cartao = h("div", "cartao");
+    if (cot.forn.length) {
+      var sel = document.createElement("select");
+      cot.forn.forEach(function (x, i) {
+        var o = document.createElement("option");
+        o.value = x.id; o.textContent = limpo(x.nome) || "Fornecedor " + (i + 1); sel.appendChild(o);
+      });
+      sel.value = f.id;
+      sel.addEventListener("change", function () { cot.sel = sel.value; salvaCot(); rCot(); });
+      cartao.appendChild(campo("Fornecedor", sel));
+    } else {
+      cartao.appendChild(h("p", "suave", "Toque em Novo fornecedor para começar. Cada fornecedor tem a sua lista de preços."));
+    }
+    var ac = h("div", "acoes");
+    ac.appendChild(botao("Novo fornecedor", "bt-cheio", function () {
+      var novo = { id: uid("p"), nome: "", dia: "", min: "", pag: "", modo: "", p: {} };
+      cot.forn.push(novo); cot.sel = novo.id; salvaCot(); rCot();
+    }));
+    if (f) ac.appendChild(botao("Remover este fornecedor", "bt-perigo", function () {
+      if (!confirm("Remover " + (limpo(f.nome) || "este fornecedor") + " e todos os preços dele?")) return;
+      cot.forn = cot.forn.filter(function (x) { return x.id !== f.id; });
+      cot.sel = cot.forn.length ? cot.forn[0].id : ""; salvaCot(); rCot();
+    }));
+    cartao.appendChild(ac);
+    raiz.appendChild(cartao);
+
+    if (f) {
+      var dados = h("div", "cartao");
+      dados.appendChild(h("h3", null, "Dados do fornecedor"));
+      var nomeIn = entrada(f.nome, function (v) {
+        f.nome = v; salvaCot();
+        var sl = raiz.querySelector("select");
+        if (sl && sl.selectedOptions[0]) sl.selectedOptions[0].textContent = limpo(v) || "Fornecedor";
+      }, { ph: "Nome do fornecedor" });
+      dados.appendChild(campo("Nome", nomeIn));
+      dados.appendChild(campo("Dia de entrega", entrada(f.dia, function (v) { f.dia = v; salvaCot(); }, { ph: "Ex.: terça e sexta" })));
+      dados.appendChild(campo("Pedido mínimo", entrada(f.min, function (v) { f.min = v; salvaCot(); }, { ph: "Ex.: 150 reais ou 2 caixas" })));
+      dados.appendChild(campo("Forma de pagamento", entrada(f.pag, function (v) { f.pag = v; salvaCot(); }, { ph: "Ex.: pix, boleto, a prazo" })));
+      dados.appendChild(campo("Entrega ou retirada", seletor(MODOS, f.modo, function (v) { f.modo = v; salvaCot(); })));
+      raiz.appendChild(dados);
+
+      raiz.appendChild(h("h3", null, "Preços deste fornecedor"));
+      raiz.appendChild(h("p", "suave pequeno", "Toque no item para abrir. Se o fornecedor não tem, escreva \"não tem\" na observação."));
+      var lista = h("div", "lista");
+      todosItens().forEach(function (it) {
+        if (!f.p[it.id]) f.p[it.id] = { preco: "", un: "", emb: "", embun: "", obs: "" };
+        var p = f.p[it.id];
+        var d = h("details", "item");
+        var sm = h("summary");
+        var nm = h("span", "s-nome", it.n);
+        if (it.v) nm.appendChild(h("span", "s-sub", "Estimado: " + it.v + " por semana"));
+        var res = resumoPreco(p);
+        var pil = h("span", "pilula " + res.c, res.t);
+        sm.appendChild(nm); sm.appendChild(pil); d.appendChild(sm);
+        function atualiza() { var r = resumoPreco(p); pil.textContent = r.t; pil.className = "pilula " + r.c; }
+        var corpo = h("div", "corpo");
+        var duas = h("div", "duas");
+        duas.appendChild(campo("Preço (R$)", entrada(p.preco, function (v) { p.preco = v; atualiza(); salvaCot(); }, { decimal: true, ph: "0,00" })));
+        duas.appendChild(campo("Vendido por", seletor(UN_VENDA, p.un, function (v) { p.un = v; atualiza(); salvaCot(); })));
+        corpo.appendChild(duas);
+        var embWrap = h("div", "campo");
+        embWrap.appendChild(h("span", "lab", "Tamanho da embalagem"));
+        var embRow = h("div", "emb");
+        var ei = entrada(p.emb, function (v) { p.emb = v; salvaCot(); }, { decimal: true, ph: "Ex.: 20" });
+        ei.setAttribute("aria-label", "Número da embalagem");
+        var es = seletor(UN_EMB, p.embun, function (v) { p.embun = v; salvaCot(); });
+        es.setAttribute("aria-label", "Unidade da embalagem");
+        embRow.appendChild(ei); embRow.appendChild(es); embWrap.appendChild(embRow);
+        embWrap.appendChild(h("span", "dica", "Ex.: caixa de 20 kg: escreva 20 e escolha kg."));
+        corpo.appendChild(embWrap);
+        corpo.appendChild(campo("Observação", entrada(p.obs, function (v) { p.obs = v; atualiza(); salvaCot(); }, { ph: "Variedade, qualidade, não tem" })));
+        if (it.custom) corpo.appendChild(botao("Tirar este item da lista", "bt-perigo", function () {
+          if (!confirm("Tirar " + it.n + " da lista, de todos os fornecedores?")) return;
+          cot.extras = cot.extras.filter(function (x) { return x.id !== it.id; });
+          cot.forn.forEach(function (ff) { delete ff.p[it.id]; });
+          salvaCot(); rCot();
+        }));
+        d.appendChild(corpo);
+        lista.appendChild(d);
+      });
+      raiz.appendChild(lista);
+    }
+
+    // adicionar item
+    var add = h("div", "cartao");
+    if (addAberto) {
+      var ni = entrada("", function () {}, { ph: "Nome do item" });
+      add.appendChild(campo("Novo item", ni));
+      var a2 = h("div", "acoes");
+      a2.appendChild(botao("Adicionar", "bt-cheio", function () {
+        var nome = limpo(ni.value);
+        if (!nome) { toast("Escreva o nome do item.", true); return; }
+        var ja = todosItens().some(function (x) { return ordena(x.n, nome) === 0; });
+        if (ja) { toast("Esse item já está na lista.", true); return; }
+        cot.extras.push({ id: uid("c"), n: nome }); addAberto = false; salvaCot(); rCot();
+      }));
+      a2.appendChild(botao("Cancelar", "bt-quieto", function () { addAberto = false; rCot(); }));
+      add.appendChild(a2);
+    } else {
+      add.appendChild(botao("Adicionar item", "bt-vazado", function () { addAberto = true; rCot(); }));
+    }
+    raiz.appendChild(add);
+
+    var cp = h("div", "cartao");
+    cp.appendChild(h("h3", null, "Copiar"));
+    var ac2 = h("div", "acoes");
+    ac2.appendChild(botao("Copiar pedido de cotação", "bt-cheio", function () { copiar(textoPedido()); }));
+    ac2.appendChild(botao("Copiar cotações para o Esmael", "bt-vazado", function () { copiar(textoCotacoes()); }));
+    cp.appendChild(ac2);
+    cp.appendChild(h("p", "suave pequeno", "O primeiro texto é para você mandar ao fornecedor. O segundo é para mandar no grupo."));
+    raiz.appendChild(cp);
+  }
+
+  function textoPedido() {
+    var L = [];
+    L.push("Olá, tudo bem? Estamos levantando preços de hortifruti para a loja e gostaria de uma cotação dos itens abaixo. Entre parênteses está o volume estimado por semana, quando temos.");
+    L.push("");
+    todosItens().forEach(function (it) { L.push("- " + it.n + (it.v ? " (cerca de " + it.v + " por semana)" : "")); });
+    L.push("");
+    L.push("Pode me informar, para cada item: preço, unidade de venda e tamanho da embalagem (por exemplo, caixa de 20 kg)? Também preciso saber o dia de entrega, o pedido mínimo e a forma de pagamento.");
+    L.push("Obrigada!");
+    return L.join("\n");
+  }
+  function textoCotacoes() {
+    var L = [];
+    cot.forn.forEach(function (f, i) {
+      L.push("FORNECEDOR | " + (limpo(f.nome) || "Fornecedor " + (i + 1)) + " | " + limpo(f.dia) + " | " + limpo(f.min) + " | " + limpo(f.pag) + " | " + limpo(f.modo));
+    });
+    var itens = todosItens();
+    cot.forn.forEach(function (f, i) {
+      var nome = limpo(f.nome) || "Fornecedor " + (i + 1);
+      itens.forEach(function (it) {
+        var p = f.p && f.p[it.id];
+        if (!p || (!limpo(p.preco) && !limpo(p.obs))) return;
+        var emb = (numero(p.emb) || limpo(p.emb)) + (p.embun && limpo(p.emb) ? " " + p.embun : "");
+        L.push("COTACAO | " + nome + " | " + it.n + " | " + (numero(p.preco) || limpo(p.preco)) + " | " + limpo(p.un) + " | " + emb.trim() + " | " + limpo(p.obs));
+      });
+    });
+    return L.join("\n");
+  }
+
+  // =====================================================================
+  // ABA 2 - EQUIPAMENTOS
+  // =====================================================================
+  var eq = ler(K_EQ, { d: {}, extras: [] });
+  if (!eq || typeof eq !== "object") eq = { d: {}, extras: [] };
+  if (!eq.d || typeof eq.d !== "object") eq.d = {};
+  if (!Array.isArray(eq.extras)) eq.extras = [];
+  function salvaEq() { gravar(K_EQ, eq); }
+  var GRUPOS = [["bar", "Utensílios do bar"], ["suco", "Produção de sucos"], ["cit", "Citados nas receitas"]];
+  var eqAdd = "";
+  var elContador = null;
+
+  function itensGrupo(g) {
+    var base = (EQUIP[g] || []).map(function (n) { return { k: g + ":" + n, n: n, custom: false }; });
+    var ex = eq.extras.filter(function (x) { return x.g === g; }).map(function (x) { return { k: x.k, n: x.n, custom: true }; });
+    return base.concat(ex);
+  }
+  function dEq(k) { if (!eq.d[k]) eq.d[k] = { sit: "", temos: "", prec: "", obs: "" }; return eq.d[k]; }
+  var ROT_SIT = { tem: "Já temos", falta: "Falta comprar", nao: "Não precisa", "": "A conferir" };
+  function atualizaContador() {
+    if (!elContador) return;
+    var total = 0, conf = 0, falta = 0;
+    GRUPOS.forEach(function (g) { itensGrupo(g[0]).forEach(function (it) {
+      total += 1; var s = (eq.d[it.k] || {}).sit || "";
+      if (s) conf += 1; if (s === "falta") falta += 1;
+    }); });
+    elContador.children[0].firstChild.textContent = conf + " de " + total;
+    elContador.children[1].firstChild.textContent = String(falta);
+  }
+
+  function rEq() {
+    var raiz = el("v-eq");
+    raiz.textContent = "";
+    raiz.style.display = "flex"; raiz.style.flexDirection = "column"; raiz.style.gap = "12px";
+    raiz.appendChild(h("h2", null, "Equipamentos"));
+    raiz.appendChild(h("p", "suave pequeno", "Para cada item, marque a situação e diga quantos temos e quantos precisamos. Sem marca é \"a conferir\"."));
+    elContador = h("div", "contador");
+    var c1 = h("div"); c1.appendChild(h("strong", null, "")); c1.appendChild(h("span", null, "conferidos"));
+    var c2 = h("div"); c2.appendChild(h("strong", null, "")); c2.appendChild(h("span", null, "faltam comprar"));
+    elContador.appendChild(c1); elContador.appendChild(c2); raiz.appendChild(elContador);
+
+    GRUPOS.forEach(function (g) {
+      var itens = itensGrupo(g[0]);
+      if (!itens.length && g[0] === "cit") return;
+      raiz.appendChild(h("h3", null, g[1]));
+      var lista = h("div", "lista");
+      itens.forEach(function (it) {
+        var d = dEq(it.k);
+        var det = h("details", "item");
+        var sm = h("summary");
+        sm.appendChild(h("span", "s-nome", it.n));
+        var pil = h("span", "pilula", ROT_SIT[d.sit || ""]);
+        function pinta() { pil.textContent = ROT_SIT[d.sit || ""]; pil.className = "pilula" + (d.sit === "tem" ? " ok" : d.sit === "falta" ? " falta" : ""); }
+        pinta();
+        sm.appendChild(pil); det.appendChild(sm);
+        var corpo = h("div", "corpo");
+        var seg = h("div", "seg");
+        [["tem", "Já temos"], ["falta", "Falta comprar"], ["nao", "Não precisa"]].forEach(function (o) {
+          var b = h("button", null, o[1]); b.type = "button"; b.setAttribute("data-v", o[0]);
+          b.setAttribute("aria-pressed", d.sit === o[0] ? "true" : "false");
+          b.addEventListener("click", function () {
+            d.sit = d.sit === o[0] ? "" : o[0];
+            Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-v") === d.sit ? "true" : "false"); });
+            pinta(); atualizaContador(); salvaEq();
+          });
+          seg.appendChild(b);
+        });
+        corpo.appendChild(seg);
+        var duas = h("div", "duas");
+        duas.appendChild(campo("Quantos temos", entrada(d.temos, function (v) { d.temos = v; salvaEq(); }, { decimal: true })));
+        duas.appendChild(campo("Quantos precisamos", entrada(d.prec, function (v) { d.prec = v; salvaEq(); }, { decimal: true })));
+        corpo.appendChild(duas);
+        corpo.appendChild(campo("Observação", entrada(d.obs, function (v) { d.obs = v; salvaEq(); }, { ph: "Estado, onde está guardado" })));
+        if (it.custom) corpo.appendChild(botao("Tirar este item da lista", "bt-perigo", function () {
+          if (!confirm("Tirar " + it.n + " da lista?")) return;
+          eq.extras = eq.extras.filter(function (x) { return x.k !== it.k; }); delete eq.d[it.k]; salvaEq(); rEq();
+        }));
+        det.appendChild(corpo); lista.appendChild(det);
+      });
+      raiz.appendChild(lista);
+      var add = h("div", "cartao");
+      if (eqAdd === g[0]) {
+        var ni = entrada("", function () {}, { ph: "Nome do item" });
+        add.appendChild(campo("Novo item em " + g[1], ni));
+        var a2 = h("div", "acoes");
+        a2.appendChild(botao("Adicionar", "bt-cheio", function () {
+          var nome = limpo(ni.value);
+          if (!nome) { toast("Escreva o nome do item.", true); return; }
+          eq.extras.push({ k: uid("x"), g: g[0], n: nome }); eqAdd = ""; salvaEq(); rEq();
+        }));
+        a2.appendChild(botao("Cancelar", "bt-quieto", function () { eqAdd = ""; rEq(); }));
+        add.appendChild(a2);
+      } else {
+        add.appendChild(botao("Adicionar item", "bt-vazado", function () { eqAdd = g[0]; rEq(); }));
+      }
+      raiz.appendChild(add);
+    });
+    var cp = h("div", "cartao");
+    cp.appendChild(botao("Copiar levantamento", "bt-cheio", function () { copiar(textoEq()); }));
+    cp.appendChild(h("p", "suave pequeno", "Copia todos os itens, também os que ainda estão a conferir."));
+    raiz.appendChild(cp);
+    atualizaContador();
+  }
+  function textoEq() {
+    var L = [];
+    GRUPOS.forEach(function (g) {
+      itensGrupo(g[0]).forEach(function (it) {
+        var d = eq.d[it.k] || {};
+        L.push("EQUIPAMENTO | " + g[1] + " | " + limpo(it.n) + " | " + ROT_SIT[d.sit || ""] + " | " + (numero(d.temos) || limpo(d.temos)) + " | " + (numero(d.prec) || limpo(d.prec)) + " | " + limpo(d.obs));
+      });
+    });
+    return L.join("\n");
+  }
+
+  // =====================================================================
+  // ABA 3 - TESTE DE RECEITA
+  // =====================================================================
+  var testes = ler(K_TESTES, []);
+  if (!Array.isArray(testes)) testes = [];
+  function salvaTestes() { gravar(K_TESTES, testes); }
+  var tAberto = null;
+  var UN_ING = ["g", "ml", "unidade", "colher de sopa", "colher de chá", "folha"];
+
+  function sucoPorId(id) { var r = null; SUCOS.forEach(function (s) { if (s.id === id) r = s; }); return r; }
+  function ingsDaFicha(id) {
+    var s = sucoPorId(id);
+    return s ? s.ings.map(function (i) { return { nome: i.n, qtd: i.q, un: i.u, bruto: "" }; }) : [];
+  }
+  function nomeProduto(t) {
+    if (t.prod === "outro") return limpo(t.outro) || "Outro";
+    var s = sucoPorId(t.prod);
+    return s ? s.nome : "";
+  }
+  function ingsVazios(ings) {
+    return ings.every(function (i) { return !limpo(i.qtd) && !limpo(i.bruto); });
+  }
+  function resumoTeste(t) {
+    var p = nomeProduto(t) || "(sem produto)";
+    return p;
+  }
+
+  function rTeste() {
+    var raiz = el("v-teste");
+    raiz.textContent = "";
+    raiz.style.display = "flex"; raiz.style.flexDirection = "column"; raiz.style.gap = "12px";
+    var t = null;
+    testes.forEach(function (x) { if (x.id === tAberto) t = x; });
+    if (t) rFormTeste(raiz, t); else rListaTestes(raiz);
+  }
+
+  function rListaTestes(raiz) {
+    raiz.appendChild(h("h2", null, "Teste de receita"));
+    raiz.appendChild(h("p", "suave pequeno", "Faça a receita pesando tudo. Anote o que usou de verdade, o rendimento e o que achou. Pode fazer vários testes do mesmo suco."));
+    raiz.appendChild(botao("Novo teste", "bt-cheio", function () {
+      var t = { id: uid("t"), prod: "", outro: "", data: hoje(), ings: [], vol: "", garrafa: "", garrafas: "", min: "", nota: "", mudar: "", guardado: "", bomate: "" };
+      testes.unshift(t); tAberto = t.id; salvaTestes(); rTeste(); window.scrollTo(0, 0);
+    }));
+    if (!testes.length) { raiz.appendChild(h("div", "vazio", "Nenhum teste ainda.")); return; }
+    var lista = h("div", "lista");
+    testes.forEach(function (t) {
+      var b = h("button", "cartao"); b.type = "button";
+      b.style.textAlign = "left"; b.style.color = "inherit"; b.style.font = "inherit";
+      var topo = h("div", "topo-lista");
+      topo.appendChild(h("span", "s-nome", resumoTeste(t)));
+      topo.appendChild(h("span", "pilula" + (t.nota ? " ok" : ""), t.nota ? "Nota " + t.nota : "sem nota"));
+      b.appendChild(topo);
+      b.appendChild(h("span", "suave pequeno", dataBr(t.data)));
+      b.addEventListener("click", function () { tAberto = t.id; rTeste(); window.scrollTo(0, 0); });
+      lista.appendChild(b);
+    });
+    raiz.appendChild(lista);
+    var cp = h("div", "cartao");
+    cp.appendChild(botao("Copiar todos os testes", "bt-cheio", function () {
+      copiar(testes.slice().reverse().map(textoTeste).join("\n\n"));
+    }));
+    raiz.appendChild(cp);
+  }
+
+  function rFormTeste(raiz, t) {
+    raiz.appendChild(botao("Voltar para a lista", "bt-quieto", function () {
+      if (!t.prod && !limpo(t.outro) && ingsVazios(t.ings || []) && !limpo(t.vol) && !t.nota) {
+        testes = testes.filter(function (x) { return x.id !== t.id; }); salvaTestes();
+      }
+      tAberto = null; rTeste(); window.scrollTo(0, 0);
+    }));
+    raiz.appendChild(h("h2", null, "Teste de receita"));
+    var c1 = h("div", "cartao");
+    var opcoes = [["", "Escolha o suco..."]];
+    SUCOS.forEach(function (s) { opcoes.push([s.id, s.nome]); });
+    opcoes.push(["outro", "Outro"]);
+    var outroCampo;
+    var ingsBox = h("div", "lista");
+    var selProd = seletor(opcoes, t.prod, function (v) {
+      var anterior = ingsDaFicha(t.prod);
+      var igual = JSON.stringify((t.ings || []).map(function (i) { return [limpo(i.nome), limpo(i.qtd), i.un]; })) === JSON.stringify(anterior.map(function (i) { return [limpo(i.nome), limpo(i.qtd), i.un]; }));
+      var vazio = !(t.ings || []).length || ingsVazios(t.ings) && igual || (t.ings || []).every(function (i) { return !limpo(i.nome) && !limpo(i.qtd); });
+      t.prod = v;
+      if (v && v !== "outro") {
+        if (vazio || igual || confirm("Trocar os ingredientes pelos da ficha deste suco? O que você já preencheu será perdido.")) t.ings = ingsDaFicha(v);
+      } else if (!(t.ings || []).length) {
+        t.ings = [novoIng(), novoIng(), novoIng()];
+      }
+      outroCampo.hidden = v !== "outro";
+      salvaTestes(); desenhaIngs();
+    });
+    c1.appendChild(campo("Produto", selProd));
+    outroCampo = campo("Nome do produto", entrada(t.outro, function (v) { t.outro = v; salvaTestes(); }, { ph: "Escreva o nome" }));
+    outroCampo.hidden = t.prod !== "outro";
+    c1.appendChild(outroCampo);
+    var di = document.createElement("input"); di.type = "date"; di.value = t.data || hoje();
+    di.addEventListener("input", function () { t.data = di.value; salvaTestes(); });
+    c1.appendChild(campo("Data", di));
+    raiz.appendChild(c1);
+
+    var c2 = h("div", "cartao");
+    c2.appendChild(h("h3", null, "Ingredientes usados"));
+    c2.appendChild(h("p", "dica", "Corrija as quantidades para o que você realmente usou. Peso antes de limpar: pese a fruta com casca antes de preparar; é esse peso que compramos."));
+    c2.appendChild(ingsBox);
+    c2.appendChild(botao("Adicionar ingrediente", "bt-vazado", function () {
+      t.ings.push(novoIng()); salvaTestes(); desenhaIngs();
+    }));
+    raiz.appendChild(c2);
+
+    function novoIng() { return { nome: "", qtd: "", un: "g", bruto: "" }; }
+    function desenhaIngs() {
+      ingsBox.textContent = "";
+      (t.ings || []).forEach(function (ing) {
+        var l = h("div", "ing");
+        var n = entrada(ing.nome, function (v) { ing.nome = v; salvaTestes(); }, { ph: "Ingrediente" });
+        n.className = "i-nome"; n.setAttribute("aria-label", "Ingrediente");
+        var q = entrada(ing.qtd, function (v) { ing.qtd = v; salvaTestes(); }, { decimal: true, ph: "Quanto usei" });
+        q.className = "i-qtd"; q.setAttribute("aria-label", "Quantidade usada");
+        var u = seletor(UN_ING, ing.un || "g", function (v) { ing.un = v; salvaTestes(); });
+        u.className = "i-un"; u.setAttribute("aria-label", "Unidade");
+        var b = entrada(ing.bruto, function (v) { ing.bruto = v; salvaTestes(); }, { decimal: true, ph: "Peso antes de limpar (g), se quiser" });
+        b.className = "i-bruto"; b.setAttribute("aria-label", "Peso antes de limpar em gramas");
+        var x = h("button", "i-tira", "×"); x.type = "button"; x.setAttribute("aria-label", "Tirar ingrediente");
+        x.addEventListener("click", function () {
+          t.ings = t.ings.filter(function (i) { return i !== ing; }); salvaTestes(); desenhaIngs();
+        });
+        l.appendChild(n); l.appendChild(q); l.appendChild(u); l.appendChild(x); l.appendChild(b);
+        ingsBox.appendChild(l);
+      });
+    }
+    if (!t.ings) t.ings = [];
+    if (!t.ings.length && t.prod && t.prod !== "outro") t.ings = ingsDaFicha(t.prod);
+    desenhaIngs();
+
+    var c3 = h("div", "cartao");
+    c3.appendChild(h("h3", null, "Rendimento"));
+    var d1 = h("div", "duas");
+    d1.appendChild(campo("Volume final (ml)", entrada(t.vol, function (v) { t.vol = v; salvaTestes(); }, { decimal: true })));
+    d1.appendChild(campo("Garrafa (ml)", entrada(t.garrafa, function (v) { t.garrafa = v; salvaTestes(); }, { decimal: true, ph: "500" })));
+    c3.appendChild(d1);
+    var d2 = h("div", "duas");
+    d2.appendChild(campo("Garrafas cheias", entrada(t.garrafas, function (v) { t.garrafas = v; salvaTestes(); }, { decimal: true })));
+    d2.appendChild(campo("Tempo de preparo (min)", entrada(t.min, function (v) { t.min = v; salvaTestes(); }, { decimal: true })));
+    c3.appendChild(d2);
+    raiz.appendChild(c3);
+
+    var c4 = h("div", "cartao");
+    c4.appendChild(h("h3", null, "Avaliação"));
+    var sw = h("div", "campo");
+    sw.appendChild(h("span", "lab", "Nota de sabor (1 a 5)"));
+    var seg = h("div", "seg seg5");
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      var b = h("button", null, String(n)); b.type = "button";
+      b.setAttribute("aria-pressed", String(t.nota) === String(n) ? "true" : "false");
+      b.addEventListener("click", function () {
+        t.nota = String(t.nota) === String(n) ? "" : String(n);
+        Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute("aria-pressed", x.textContent === String(t.nota) ? "true" : "false"); });
+        salvaTestes();
+      });
+      seg.appendChild(b);
+    });
+    sw.appendChild(seg); c4.appendChild(sw);
+    c4.appendChild(campo("O que mudar na próxima", area(t.mudar, function (v) { t.mudar = v; salvaTestes(); }, "Mais ou menos fruta, doçura, textura...")));
+    c4.appendChild(campo("Como foi guardado", entrada(t.guardado, function (v) { t.guardado = v; salvaTestes(); }, { ph: "Ex.: garrafa na geladeira" })));
+    c4.appendChild(campo("Até quando ficou bom", entrada(t.bomate, function (v) { t.bomate = v; salvaTestes(); }, { ph: "Ex.: 2 dias" })));
+    raiz.appendChild(c4);
+
+    var c5 = h("div", "cartao");
+    var ac = h("div", "acoes");
+    ac.appendChild(botao("Copiar teste", "bt-cheio", function () { copiar(textoTeste(t)); }));
+    ac.appendChild(botao("Duplicar (nova tentativa)", "bt-vazado", function () {
+      var c = JSON.parse(JSON.stringify(t));
+      c.id = uid("t"); c.data = hoje(); c.vol = ""; c.garrafas = ""; c.min = ""; c.nota = ""; c.mudar = ""; c.guardado = ""; c.bomate = "";
+      c.ings.forEach(function (i) { i.bruto = ""; });
+      testes.unshift(c); tAberto = c.id; salvaTestes(); rTeste(); window.scrollTo(0, 0);
+      toast("Duplicado. Ajuste as quantidades da nova tentativa.");
+    }));
+    c5.appendChild(ac);
+    c5.appendChild(botao("Excluir este teste", "bt-perigo", function () {
+      if (!confirm("Excluir este teste? Não dá para desfazer.")) return;
+      testes = testes.filter(function (x) { return x.id !== t.id; }); tAberto = null; salvaTestes(); rTeste(); window.scrollTo(0, 0);
+    }));
+    raiz.appendChild(c5);
+  }
+
+  function textoTeste(t) {
+    var L = [];
+    L.push("TESTE | " + (nomeProduto(t) || "(sem produto)") + " | " + limpo(t.data));
+    (t.ings || []).forEach(function (i) {
+      if (!limpo(i.nome)) return;
+      L.push("INGREDIENTE | " + limpo(i.nome) + " | " + (numero(i.qtd) || limpo(i.qtd)) + " | " + limpo(i.un) + " | " + (numero(i.bruto) || limpo(i.bruto)));
+    });
+    L.push("RENDIMENTO | " + (numero(t.vol) || limpo(t.vol)) + " | " + (numero(t.garrafa) || limpo(t.garrafa)) + " | " + (numero(t.garrafas) || limpo(t.garrafas)) + " | " + (numero(t.min) || limpo(t.min)));
+    var cons = [];
+    if (limpo(t.guardado)) cons.push("guardado: " + limpo(t.guardado));
+    if (limpo(t.bomate)) cons.push("bom até: " + limpo(t.bomate));
+    L.push("AVALIACAO | " + limpo(t.nota) + " | " + limpo(t.mudar) + " | " + cons.join("; "));
+    return L.join("\n");
+  }
+
+  // ---------- inicio
+  rCot(); rEq(); rTeste();
+  mostraAba(abaAtual);
+})();
+</script>
+</body>
+</html>
